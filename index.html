@@ -306,19 +306,60 @@ function emi(){
   show('Monthly EMI: ₹'+e.toFixed(2));
 }
 
+
 function age(){
-  let value=document.getElementById('dob').value;
-  let d=new Date(value+'T00:00:00');
-  if(!value||isNaN(d.getTime())||d>new Date()){
+  let value = document.getElementById('dob').value;
+
+  if(!value){
     show('Enter a valid birth date');
     return;
   }
-  let n=new Date();
-  let y=n.getFullYear()-d.getFullYear();
-  let m=n.getMonth()-d.getMonth();
-  if(m<0||(m===0&&n.getDate()<d.getDate()))y--;
-  show('Your age: '+y+' years');
+
+  let [year, month, day] = value.split('-').map(Number);
+  let birth = new Date(year, month - 1, day);
+
+  let today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  if(
+    isNaN(birth.getTime()) ||
+    birth.getFullYear() !== year ||
+    birth.getMonth() !== month - 1 ||
+    birth.getDate() !== day ||
+    birth > today
+  ){
+    show('Enter a valid birth date');
+    return;
+  }
+
+  let years = today.getFullYear() - year;
+  let months = today.getMonth() - (month - 1);
+  let days = today.getDate() - day;
+
+  if(days < 0){
+    let previousMonthDays = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      0
+    ).getDate();
+
+    days += previousMonthDays;
+    months--;
+  }
+
+  if(months < 0){
+    months += 12;
+    years--;
+  }
+
+  show(
+    'Your age: ' +
+    years + ' years, ' +
+    months + ' months, ' +
+    days + ' days'
+  );
 }
+
 
 function makeQR(){
   let v=document.getElementById('qrtext').value.trim();
