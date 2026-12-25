@@ -2,29 +2,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="google-site-verification" content="ZzEIAkhDoA0gf6Pl1ZsNfW0fgvlUPn5UzRApcKtVAIs" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="google-site-verification" content="ZzEIAkhDoA0gf6Pl1ZsNfW0fgvlUPn5UzRApcKtVAIs">
-
-  <title>ToolNova - 10 Free Online Tools | Calculators, Image & Text Tools</title>
-
-  <meta name="description" content="Use ToolNova's free online tools including image compressor, image resizer, EMI calculator, GST calculator, QR code generator, word counter and more. No signup required.">
-
-  <meta name="robots" content="index, follow">
+  <meta name="description" content="ToolNova offers free online tools for image compression, calculators, text editing, QR codes and more.">
+  <meta name="keywords" content="free online tools, image compressor, image resizer, GST calculator, EMI calculator, QR code generator">
   <meta name="author" content="ToolNova">
   <meta name="theme-color" content="#635bff">
-
-  <link rel="canonical" href="https://toolnova.kanaiyaj542.workers.dev/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ToolNova - Free Online Tools">
-  <meta property="og:description" content="Explore free online calculators, image tools, text tools and more. Simple solutions for everyday tasks.">
-  <meta property="og:url" content="https://toolnova.kanaiyaj542.workers.dev/">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="ToolNova - Free Online Tools">
-  <meta name="twitter:description" content="Explore free online tools for everyday tasks.">
+  <title>ToolNova - Free Online Tools for Everyone</title>
 
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
@@ -60,8 +45,8 @@
     .action{background:#635bff;color:white;border:0;padding:12px 19px;border-radius:8px;cursor:pointer;margin-top:8px}
     .action:hover{background:#5048df}
     #result{margin-top:15px;color:#3026b7;font-weight:bold;overflow-wrap:anywhere}
-    #download{margin-top:15px}
-    #download a{display:inline-block;background:#635bff;color:white;text-decoration:none;padding:12px 18px;border-radius:8px}
+    #download{margin-top:15px;line-height:1.8}
+    #download a{display:inline-block;background:#635bff;color:white;text-decoration:none;padding:12px 18px;border-radius:8px;margin-top:8px}
     #qr img{max-width:100%;margin-top:15px}
     footer{text-align:center;padding:35px 15px;margin-top:55px;background:#20243a;color:#ddd;font-size:13px;line-height:2}
     footer a{color:#ddd;margin:0 8px}
@@ -77,7 +62,6 @@
 </head>
 
 <body>
-
 <header>
   <div class="logo">Tool<span>Nova</span></div>
   <nav>
@@ -90,7 +74,7 @@
   <h1>Smart Tools. Simple Solutions.</h1>
   <p>Discover free online tools that make your everyday work faster, easier and smarter.</p>
   <div class="search">
-    <input id="search" type="search" placeholder="Search a tool..." aria-label="Search tools">
+    <input id="search" type="search" placeholder="Search a tool...">
     <button onclick="filterTools()">Search</button>
   </div>
 </section>
@@ -108,7 +92,6 @@
   </div>
 
   <div class="grid" id="grid">
-
     <div class="tool" data-category="Image" data-name="Image Compressor">
       <div class="tool-icon">🖼️</div>
       <h3>Image Compressor</h3>
@@ -178,7 +161,6 @@
       <p>Convert text into uppercase or lowercase.</p>
       <span class="open">Open Tool →</span>
     </div>
-
   </div>
 
   <section class="tool-area" id="toolArea">
@@ -234,39 +216,30 @@ function openTool(name){
   if(name==='Word Counter'){
     html='<textarea id="txt" rows="5" placeholder="Type or paste your text..." oninput="countWords()"></textarea><p id="count">Words: 0 | Characters: 0</p>';
   }
-
   else if(name==='Case Converter'){
     html='<textarea id="txt" rows="5" placeholder="Enter your text..."></textarea><button class="action" onclick="convertCase(1)">UPPERCASE</button> <button class="action" onclick="convertCase(2)">lowercase</button> <button class="action" onclick="convertCase(3)">Title Case</button>';
   }
-
   else if(name==='Password Generator'){
     html='<label>Password length</label><input id="len" type="number" value="16" min="8" max="64"><button class="action" onclick="makePassword()">Generate Password</button>';
   }
-
   else if(name==='Percentage Calculator'){
     html='<label>Percentage (%)</label><input id="a" type="number" placeholder="Percentage (%)"><label>Number</label><input id="b" type="number" placeholder="Number"><button class="action" onclick="percent()">Calculate</button>';
   }
-
   else if(name==='GST Calculator'){
     html='<label>Amount (₹)</label><input id="a" type="number" placeholder="Amount"><label>GST rate (%)</label><input id="b" type="number" placeholder="GST rate (%)"><button class="action" onclick="gst()">Calculate GST</button>';
   }
-
   else if(name==='EMI Calculator'){
     html='<label>Loan amount (₹)</label><input id="a" type="number" placeholder="Loan amount (₹)"><label>Annual interest rate (%)</label><input id="b" type="number" placeholder="Annual interest rate (%)"><label>Duration (months)</label><input id="c" type="number" placeholder="Duration (months)"><button class="action" onclick="emi()">Calculate EMI</button>';
   }
-
   else if(name==='Age Calculator'){
     html='<label>Date of birth</label><input id="dob" type="date"><button class="action" onclick="age()">Calculate Age</button>';
   }
-
   else if(name==='Image Compressor'){
-    html='<label>Select image</label><input id="file" type="file" accept="image/*"><label>Image quality: <span id="qualityValue">75%</span></label><input id="quality" type="range" min="20" max="100" value="75" oninput="document.getElementById(\'qualityValue\').textContent=this.value+\'%\'"><button class="action" onclick="processImage()">Compress Image</button><p id="download"></p>';
+    html='<label>Select image</label><input id="file" type="file" accept="image/*"><label>Image quality: <span id="qualityValue">75%</span></label><input id="quality" type="range" min="10" max="100" value="75" oninput="document.getElementById(\'qualityValue\').textContent=this.value+\'%\'"><button class="action" onclick="processImage()">Compress Image</button><p id="download"></p>';
   }
-
   else if(name==='Image Resizer'){
     html='<label>Select image</label><input id="file" type="file" accept="image/*"><label>Width (pixels)</label><input id="resizeWidth" type="number" min="1" max="10000" placeholder="Enter width"><label>Height (pixels)</label><input id="resizeHeight" type="number" min="1" max="10000" placeholder="Enter height"><label>Image quality: <span id="qualityValue">90%</span></label><input id="quality" type="range" min="20" max="100" value="90" oninput="document.getElementById(\'qualityValue\').textContent=this.value+\'%\'"><button class="action" onclick="processImage()">Resize Image</button><p id="download"></p>';
   }
-
   else if(name==='QR Code Generator'){
     html='<label>Text or URL</label><input id="qrtext" placeholder="Enter text or URL"><button class="action" onclick="makeQR()">Generate QR</button><div id="qr"></div>';
   }
@@ -356,6 +329,12 @@ function makeQR(){
   document.getElementById('qr').innerHTML='<img alt="QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(v)+'">';
 }
 
+function formatSize(bytes){
+  if(bytes<1024)return bytes+' bytes';
+  if(bytes<1024*1024)return (bytes/1024).toFixed(2)+' KB';
+  return (bytes/(1024*1024)).toFixed(2)+' MB';
+}
+
 function processImage(){
   const fileInput=document.getElementById('file');
   const f=fileInput.files[0];
@@ -400,6 +379,8 @@ function processImage(){
     canvas.height=height;
     ctx.drawImage(img,0,0,width,height);
 
+    const outputType='image/jpeg';
+
     canvas.toBlob(blob=>{
       URL.revokeObjectURL(url);
 
@@ -408,22 +389,50 @@ function processImage(){
         return;
       }
 
-      const out=URL.createObjectURL(blob);
+      let finalBlob=blob;
+      let filename='toolnova-'+(isResizer?'resized':'compressed')+'.jpg';
+      let message='';
+
+      if(!isResizer && blob.size>=f.size){
+        finalBlob=f;
+        filename=f.name;
+        message='Image was already small. Original image kept because compression did not reduce its size.';
+      }
+
+      const out=URL.createObjectURL(finalBlob);
       const link=document.createElement('a');
       link.href=out;
-      link.download='toolnova-'+(isResizer?'resized':'compressed')+'.jpg';
-      link.textContent='Download processed image';
+      link.download=filename;
+      link.textContent='Download '+(finalBlob===f?'Original Image':'Processed Image');
 
       const info=document.getElementById('download');
-      info.replaceChildren(link);
+      info.replaceChildren();
 
-      show('Success! New dimensions: '+width+' × '+height+' pixels');
+      const details=document.createElement('p');
+      details.textContent='Original size: '+formatSize(f.size)+' | New size: '+formatSize(finalBlob.size);
+      info.appendChild(details);
+
+      if(!isResizer){
+        const saved=f.size-finalBlob.size;
+        const percentSaved=Math.max(0,(saved/f.size)*100);
+        const result=document.createElement('p');
+        result.textContent=finalBlob===f?'No size reduction possible for this image.':'Size reduced by '+percentSaved.toFixed(1)+'%';
+        info.appendChild(result);
+      }
+
+      info.appendChild(link);
+
+      if(isResizer){
+        show('Success! New dimensions: '+width+' × '+height+' pixels');
+      }else{
+        show(message||'Compression completed!');
+      }
 
       link.addEventListener('click',()=>{
         setTimeout(()=>URL.revokeObjectURL(out),60000);
       },{once:true});
 
-    },'image/jpeg',quality);
+    },outputType,quality);
   };
 
   img.onerror=()=>{
@@ -434,6 +443,5 @@ function processImage(){
   img.src=url;
 }
 </script>
-
 </body>
 </html>
