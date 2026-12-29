@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free Online Case Converter - Change Text Case | ToolNova</title>
+  <meta name="description" content="Convert text to uppercase, lowercase, title case, sentence case and more with ToolNova's free online case converter.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.temanlyob-studio.store/case-converter">
+
+  <!-- Google Tag Manager -->
+  <script>
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+  f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KZGG8P3Z');
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6fb;
+      color: #25283a;
+      line-height: 1.6;
+    }
+
+    header {
+      background: white;
+      padding: 17px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+
+    header a {
+      color: #5546e8;
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 35px auto;
+      padding: 0 16px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
+    .intro {
+      text-align: center;
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.04);
+    }
+
+    h2 { font-size: 19px; margin-top: 0; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 13px 0 5px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 170px;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.6;
+      resize: vertical;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea:focus {
+      outline: 2px solid #5546e8;
+      border-color: transparent;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    button {
+      background: #5546e8;
+      color: white;
+      border: none;
+      padding: 12px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    button:hover { background: #4033c7; }
+
+    .secondary { background: #666; }
+
+    .actions {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .actions button {
+      padding: 11px 18px;
+    }
+
+    .count {
+      color: #777;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #5546e8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    #message {
+      color: #278044;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #5546e8;
+      text-decoration: none;
+      margin: 0 7px;
+    }
+
+    @media(max-width:500px) {
+      h1 { font-size: 24px; }
+      .card { padding: 16px; }
+      .buttons { gap: 8px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZGG8P3Z"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+
+  <header>
+    <a href="/">ToolNova</a>
+  </header>
+
+  <main>
+
+    <a href="/" class="back">← Back to Home</a>
+
+    <h1>Free Online Case Converter</h1>
+
+    <p class="intro">
+      Convert your text to uppercase, lowercase, title case and more.
+    </p>
+
+    <section class="card">
+
+      <h2>Enter Your Text</h2>
+
+      <textarea id="textInput"
+        placeholder="Type or paste your text here..."></textarea>
+
+      <div class="count" id="count">
+        Characters: 0 | Words: 0
+      </div>
+
+      <h2 style="margin-top:22px;">Choose Text Case</h2>
+
+      <div class="buttons">
+        <button onclick="convertText('upper')">UPPERCASE</button>
+        <button onclick="convertText('lower')">lowercase</button>
+        <button onclick="convertText('title')">Title Case</button>
+        <button onclick="convertText('sentence')">Sentence case</button>
+        <button onclick="convertText('capitalized')">Capitalized Case</button>
+        <button onclick="convertText('alternating')">aLtErNaTiNg CaSe</button>
+      </div>
+
+      <div class="actions">
+        <button class="secondary" onclick="clearText()">Clear Text</button>
+        <button onclick="copyText()">Copy Text</button>
+      </div>
+
+      <p id="message" aria-live="polite"></p>
+
+    </section>
+
+    <section class="card">
+      <h2>How to Use the Case Converter</h2>
+
+      <p>Enter or paste your text into the text box and select
+      the case format you want. Your text will be converted
+      instantly. You can then copy the converted text.</p>
+
+      <h3>What is uppercase?</h3>
+      <p>Uppercase converts all letters into capital letters.</p>
+
+      <h3>What is lowercase?</h3>
+      <p>Lowercase converts all letters into small letters.</p>
+
+      <h3>What is title case?</h3>
+      <p>Title case capitalizes the first letter of each word.</p>
+
+      <h3>What is sentence case?</h3>
+      <p>Sentence case capitalizes the first letter of each
+      sentence while making the remaining letters lowercase.</p>
+    </section>
+
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Is this case converter free?</h3>
+      <p>Yes. ToolNova's case converter is free to use.</p>
+
+      <h3>Can I convert long text?</h3>
+      <p>Yes. You can paste and convert long text directly
+      in your browser.</p>
+
+      <h3>Will my text be uploaded?</h3>
+      <p>No. Text conversion happens locally in your browser.
+      Your text is not sent to our server.</p>
+
+      <h3>Can I copy the converted text?</h3>
+      <p>Yes. Use the Copy Text button to copy your result.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 ToolNova. All rights reserved.</p>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms</a>
+    <a href="/disclaimer">Disclaimer</a>
+  </footer>
+
+  <script>
+    const textInput = document.getElementById('textInput');
+
+    function updateCount() {
+      const text = textInput.value;
+      const words = text.trim()
+        ? (text.trim().match(/\S+/g) || []).length
+        : 0;
+
+      document.getElementById('count').textContent =
+        'Characters: ' + text.length + ' | Words: ' + words;
+    }
+
+    function convertText(type) {
+      let text = textInput.value;
+
+      if (!text.trim()) {
+        document.getElementById('message').textContent =
+          'Please enter some text first.';
+        return;
+      }
+
+      if (type === 'upper') {
+        text = text.toUpperCase();
+      }
+
+      if (type === 'lower') {
+        text = text.toLowerCase();
+      }
+
+      if (type === 'title') {
+        text = text.toLowerCase().replace(
+          /\b([a-z])/g,
+          letter => letter.toUpperCase()
+        );
+      }
+
+      if (type === 'sentence') {
+        text = text.toLowerCase().replace(
+          /(^\s*[a-z]|[.!?]\s+[a-z])/g,
+          letter => letter.toUpperCase()
+        );
+      }
+
+      if (type === 'capitalized') {
+        text = text.toLowerCase().replace(
+          /(^|\s)([a-z])/g,
+          (match, space, letter) => space + letter.toUpperCase()
+        );
+      }
+
+      if (type === 'alternating') {
+        let index = 0;
+
+        text = [...text].map(char => {
+          if (/[a-z]/i.test(char)) {
+            const result = index % 2 === 0
+              ? char.toLowerCase()
+              : char.toUpperCase();
+            index++;
+            return result;
+          }
+          return char;
+        }).join('');
+      }
+
+      textInput.value = text;
+      updateCount();
+
+      document.getElementById('message').textContent =
+        'Text converted successfully!';
+    }
+
+    function clearText() {
+      textInput.value = '';
+      updateCount();
+      document.getElementById('message').textContent =
+        'Text cleared.';
+    }
+
+    async function copyText() {
+      const text = textInput.value;
+      const message = document.getElementById('message');
+
+      if (!text) {
+        message.textContent = 'Please enter some text first.';
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        message.textContent = 'Text copied successfully!';
+      } catch (error) {
+        textInput.select();
+        const copied = document.execCommand('copy');
+        message.textContent = copied
+          ? 'Text copied successfully!'
+          : 'Please select and copy the text manually.';
+      }
+    }
+
+    textInput.addEventListener('input', updateCount);
+    updateCount();
+  </script>
+
+</body>
+</html>
