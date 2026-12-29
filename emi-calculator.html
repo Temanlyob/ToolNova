@@ -270,9 +270,13 @@
     }
 
     function calculateEMI() {
-      const principal = Number(document.getElementById('loanAmount').value);
-      const annualRate = Number(document.getElementById('interestRate').value);
-      const tenureValue = Number(document.getElementById('tenure').value);
+      const principalInput = document.getElementById('loanAmount').value.trim();
+const rateInput = document.getElementById('interestRate').value.trim();
+const tenureInput = document.getElementById('tenure').value.trim();
+
+const principal = principalInput === '' ? NaN : Number(principalInput);
+const annualRate = rateInput === '' ? NaN : Number(rateInput);
+const tenureValue = tenureInput === '' ? NaN : Number(tenureInput);
       const tenureType = document.getElementById('tenureType').value;
       const result = document.getElementById('result');
 
