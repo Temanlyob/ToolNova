@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free EMI Calculator Online - Loan EMI Calculator | ToolNova</title>
+  <meta name="description" content="Calculate your monthly loan EMI online for free. Find monthly EMI, total interest, total payment and loan repayment details with ToolNova EMI Calculator.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.temanlyob-studio.store/emi-calculator">
+
+  <!-- Google Tag Manager -->
+  <script>
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+  f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KZGG8P3Z');
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6fb;
+      color: #25283a;
+      line-height: 1.6;
+    }
+
+    header {
+      background: white;
+      padding: 17px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+
+    header a {
+      color: #5546e8;
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 35px auto;
+      padding: 0 16px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
+    .intro {
+      text-align: center;
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.04);
+    }
+
+    h2 { font-size: 19px; margin-top: 0; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 13px 0 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font-size: 15px;
+      background: white;
+    }
+
+    button {
+      background: #5546e8;
+      color: white;
+      border: none;
+      padding: 12px 19px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 17px;
+    }
+
+    button:hover { background: #4033c7; }
+
+    .result {
+      background: #f1f0ff;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 18px;
+      display: none;
+    }
+
+    .result strong {
+      color: #4435c9;
+      font-size: 23px;
+    }
+
+    .result p { margin: 7px 0; }
+
+    .error {
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #5546e8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .bar {
+      height: 15px;
+      display: flex;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-top: 15px;
+      background: #ddd;
+    }
+
+    .principal-bar { background: #5546e8; }
+    .interest-bar { background: #f0a43a; }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #5546e8;
+      text-decoration: none;
+      margin: 0 7px;
+    }
+
+    @media(max-width:500px) {
+      h1 { font-size: 24px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZGG8P3Z"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+
+  <header>
+    <a href="/">ToolNova</a>
+  </header>
+
+  <main>
+
+    <a href="/" class="back">← Back to Home</a>
+
+    <h1>Free Online EMI Calculator</h1>
+
+    <p class="intro">
+      Calculate your monthly loan EMI, total interest and total payment instantly.
+    </p>
+
+    <section class="card">
+      <h2>Calculate Your Loan EMI</h2>
+
+      <label for="loanAmount">Loan Amount (₹)</label>
+      <input type="number" id="loanAmount" min="1" step="any" placeholder="Example: 500000">
+
+      <label for="interestRate">Annual Interest Rate (%)</label>
+      <input type="number" id="interestRate" min="0" max="100" step="any" placeholder="Example: 8.5">
+
+      <label for="tenure">Loan Tenure</label>
+      <input type="number" id="tenure" min="1" max="600" step="1" placeholder="Example: 5">
+
+      <label for="tenureType">Tenure Unit</label>
+      <select id="tenureType">
+        <option value="years" selected>Years</option>
+        <option value="months">Months</option>
+      </select>
+
+      <button onclick="calculateEMI()">Calculate EMI</button>
+
+      <div class="result" id="result" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>What is EMI?</h2>
+
+      <p>EMI stands for Equated Monthly Instalment. It is the fixed
+      monthly payment made by a borrower towards repayment of a loan,
+      subject to the loan's repayment terms.</p>
+
+      <h3>EMI Formula</h3>
+
+      <p>EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</p>
+
+      <p>Where:</p>
+      <ul>
+        <li>P = Loan principal amount</li>
+        <li>r = Monthly interest rate</li>
+        <li>n = Total number of monthly instalments</li>
+      </ul>
+
+      <h3>Example</h3>
+      <p>For a loan of ₹5,00,000 at 8.5% annual interest for 5 years,
+      the calculator estimates the monthly EMI and total repayment.</p>
+    </section>
+
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>What does EMI mean?</h3>
+      <p>EMI means Equated Monthly Instalment, the regular monthly
+      payment towards a loan.</p>
+
+      <h3>Does a higher interest rate increase EMI?</h3>
+      <p>Generally, yes. For the same loan amount and tenure, a higher
+      interest rate increases the EMI.</p>
+
+      <h3>Does a longer tenure reduce EMI?</h3>
+      <p>A longer tenure generally reduces the monthly EMI but may
+      increase the total interest paid.</p>
+
+      <h3>Is this EMI calculator free?</h3>
+      <p>Yes. This online EMI calculator is free to use.</p>
+
+      <p><small>Note: Results are estimates based on the entered
+      principal, annual interest rate and monthly repayment schedule.
+      Actual lender calculations, fees and terms may differ.</small></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 ToolNova. All rights reserved.</p>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms</a>
+    <a href="/disclaimer">Disclaimer</a>
+  </footer>
+
+  <script>
+    function formatMoney(value) {
+      return value.toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function calculateEMI() {
+      const principal = Number(document.getElementById('loanAmount').value);
+      const annualRate = Number(document.getElementById('interestRate').value);
+      const tenureValue = Number(document.getElementById('tenure').value);
+      const tenureType = document.getElementById('tenureType').value;
+      const result = document.getElementById('result');
+
+      result.style.display = 'block';
+
+      if (!Number.isFinite(principal) || principal <= 0 ||
+          !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100 ||
+          !Number.isInteger(tenureValue) || tenureValue <= 0) {
+        result.innerHTML = '<p class="error">Please enter a valid loan amount, interest rate (0–100%) and whole-number tenure.</p>';
+        return;
+      }
+
+      const months = tenureType === 'years' ? tenureValue * 12 : tenureValue;
+
+      if (months > 600) {
+        result.innerHTML = '<p class="error">Loan tenure cannot exceed 600 months (50 years).</p>';
+        return;
+      }
+
+      const monthlyRate = annualRate / 12 / 100;
+      let emi;
+
+      if (monthlyRate === 0) {
+        emi = principal / months;
+      } else {
+        const factor = Math.pow(1 + monthlyRate, months);
+        emi = principal * monthlyRate * factor / (factor - 1);
+      }
+
+      const totalPayment = emi * months;
+      const totalInterest = totalPayment - principal;
+      const principalPercent = principal / totalPayment * 100;
+      const interestPercent = totalInterest / totalPayment * 100;
+
+      result.innerHTML = `
+        <strong>Monthly EMI: ₹${formatMoney(emi)}</strong>
+        <p>Loan Amount: ₹${formatMoney(principal)}</p>
+        <p>Annual Interest Rate: ${annualRate}%</p>
+        <p>Loan Tenure: ${months} months</p>
+        <hr>
+        <p>Total Interest: ₹${formatMoney(totalInterest)}</p>
+        <p><b>Total Payment: ₹${formatMoney(totalPayment)}</b></p>
+
+        <h3>Payment Breakdown</h3>
+        <div class="bar">
+          <div class="principal-bar" style="width:${principalPercent}%"></div>
+          <div class="interest-bar" style="width:${interestPercent}%"></div>
+        </div>
+        <p>Principal: ${principalPercent.toFixed(2)}%</p>
+        <p>Interest: ${interestPercent.toFixed(2)}%</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
