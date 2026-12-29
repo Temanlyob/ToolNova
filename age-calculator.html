@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free Online Age Calculator - Calculate Exact Age | ToolNova</title>
+  <meta name="description" content="Calculate your exact age in years, months and days. Find total days lived, next birthday countdown and day of birth with ToolNova's free age calculator.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.temanlyob-studio.store/age-calculator">
+
+  <!-- Google Tag Manager -->
+  <script>
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+  f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KZGG8P3Z');
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6fb;
+      color: #25283a;
+      line-height: 1.6;
+    }
+
+    header {
+      background: white;
+      padding: 17px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+
+    header a {
+      color: #5546e8;
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 35px auto;
+      padding: 0 16px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
+    .intro {
+      text-align: center;
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.04);
+    }
+
+    h2 { font-size: 19px; margin-top: 0; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 13px 0 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font-size: 15px;
+      background: white;
+    }
+
+    button {
+      background: #5546e8;
+      color: white;
+      border: none;
+      padding: 12px 19px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 17px;
+    }
+
+    button:hover { background: #4033c7; }
+
+    .result {
+      background: #f1f0ff;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 18px;
+      display: none;
+    }
+
+    .result strong {
+      color: #4435c9;
+      font-size: 22px;
+    }
+
+    .result p { margin: 8px 0; }
+
+    .error {
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #5546e8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #5546e8;
+      text-decoration: none;
+      margin: 0 7px;
+    }
+
+    @media(max-width:500px) {
+      h1 { font-size: 24px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZGG8P3Z"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+
+  <header>
+    <a href="/">ToolNova</a>
+  </header>
+
+  <main>
+
+    <a href="/" class="back">← Back to Home</a>
+
+    <h1>Free Online Age Calculator</h1>
+
+    <p class="intro">
+      Calculate your exact age in years, months and days.
+    </p>
+
+    <section class="card">
+      <h2>Calculate Your Age</h2>
+
+      <label for="birthDate">Date of Birth</label>
+      <input type="date" id="birthDate">
+
+      <label for="currentDate">Age at the Date of</label>
+      <input type="date" id="currentDate">
+
+      <button onclick="calculateAge()">Calculate Age</button>
+
+      <div class="result" id="result" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>How to Calculate Age</h2>
+
+      <p>Enter your date of birth and the date on which you want
+      to calculate your age. The calculator finds your age in
+      completed years, months and days.</p>
+
+      <h3>What is exact age?</h3>
+      <p>Exact age represents the time elapsed between your
+      birth date and a selected date, expressed in years,
+      months and days.</p>
+
+      <h3>How is the next birthday calculated?</h3>
+      <p>The next birthday is determined using your birth month
+      and day and the selected calculation date.</p>
+
+      <h3>What is total days lived?</h3>
+      <p>It is the number of calendar days between your date
+      of birth and the selected calculation date.</p>
+    </section>
+
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Is this age calculator free?</h3>
+      <p>Yes. ToolNova's age calculator is free to use.</p>
+
+      <h3>Can I calculate my age on a past date?</h3>
+      <p>Yes. Choose any calculation date on or after your
+      date of birth.</p>
+
+      <h3>Does it show the next birthday?</h3>
+      <p>Yes. It shows the date of your next birthday and
+      the number of days remaining.</p>
+
+      <h3>Does it calculate leap-year birthdays?</h3>
+      <p>Yes. February 29 birthdays are handled using
+      February 28 in non-leap years for this countdown.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 ToolNova. All rights reserved.</p>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms</a>
+    <a href="/disclaimer">Disclaimer</a>
+  </footer>
+
+  <script>
+    function parseDate(value) {
+      const parts = value.split('-').map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function formatDate(date) {
+      return date.toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function isLeapYear(year) {
+      return year % 4 === 0 &&
+        (year % 100 !== 0 || year % 400 === 0);
+    }
+
+    function nextBirthdayDate(birth, current) {
+      let year = current.getFullYear();
+
+      function makeBirthday(y) {
+        const month = birth.getMonth();
+        let day = birth.getDate();
+
+        if (month === 1 && day === 29 && !isLeapYear(y)) {
+          day = 28;
+        }
+
+        return new Date(y, month, day);
+      }
+
+      let next = makeBirthday(year);
+
+      if (next < current) {
+        next = makeBirthday(year + 1);
+      }
+
+      return next;
+    }
+
+    function calculateAge() {
+      const birthValue = document.getElementById('birthDate').value;
+      const currentValue = document.getElementById('currentDate').value;
+      const result = document.getElementById('result');
+
+      result.style.display = 'block';
+
+      if (!birthValue || !currentValue) {
+        result.innerHTML = '<p class="error">Please select both dates.</p>';
+        return;
+      }
+
+      const birth = parseDate(birthValue);
+      const current = parseDate(currentValue);
+
+      if (birth > current) {
+        result.innerHTML = '<p class="error">Date of birth cannot be after the calculation date.</p>';
+        return;
+      }
+
+      let years = current.getFullYear() - birth.getFullYear();
+      let months = current.getMonth() - birth.getMonth();
+      let days = current.getDate() - birth.getDate();
+
+      if (days < 0) {
+        months--;
+
+        const previousMonth = new Date(
+          current.getFullYear(),
+          current.getMonth(),
+          0
+        );
+
+        days += previousMonth.getDate();
+      }
+
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      const oneDay = 24 * 60 * 60 * 1000;
+
+      const totalDays = Math.round(
+        (Date.UTC(
+          current.getFullYear(),
+          current.getMonth(),
+          current.getDate()
+        ) - Date.UTC(
+          birth.getFullYear(),
+          birth.getMonth(),
+          birth.getDate()
+        )) / oneDay
+      );
+
+      const totalMonths = years * 12 + months;
+
+      const nextBirthday = nextBirthdayDate(birth, current);
+
+      const daysUntilBirthday = Math.round(
+        (Date.UTC(
+          nextBirthday.getFullYear(),
+          nextBirthday.getMonth(),
+          nextBirthday.getDate()
+        ) - Date.UTC(
+          current.getFullYear(),
+          current.getMonth(),
+          current.getDate()
+        )) / oneDay
+      );
+
+      const birthdayWeekday = new Date(
+        birth.getFullYear(),
+        birth.getMonth(),
+        birth.getDate()
+      ).toLocaleDateString('en-IN', { weekday: 'long' });
+
+      result.innerHTML = `
+        <strong>${years} Years, ${months} Months, ${days} Days</strong>
+        <p><b>Total Months:</b> ${totalMonths}</p>
+        <p><b>Total Days Lived:</b> ${totalDays.toLocaleString('en-IN')}</p>
+        <p><b>Day of Birth:</b> ${birthdayWeekday}</p>
+        <hr>
+        <p><b>Next Birthday:</b> ${formatDate(nextBirthday)}</p>
+        <p><b>Days Until Next Birthday:</b> ${daysUntilBirthday}</p>
+      `;
+    }
+
+    const today = new Date();
+    const localToday = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, '0'),
+      String(today.getDate()).padStart(2, '0')
+    ].join('-');
+
+    document.getElementById('currentDate').value = localToday;
+    document.getElementById('birthDate').max = localToday;
+    document.getElementById('currentDate').max = localToday;
+  </script>
+
+</body>
+</html>
