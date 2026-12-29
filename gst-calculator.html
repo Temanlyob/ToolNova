@@ -309,8 +309,21 @@
     }
 
     function getNumber(id) {
-      return Number(document.getElementById(id).value);
-    }
+  const input = document.getElementById(id);
+  const value = input.value.trim();
+
+  if (value === '') {
+    return NaN;
+  }
+
+  const number = Number(value);
+
+  if (!Number.isFinite(number) || number < 0 || number > 1000000000000) {
+    return NaN;
+  }
+
+  return number;
+}
 
     function showError(id, message) {
       const box = document.getElementById(id);
