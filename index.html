@@ -628,11 +628,17 @@ function filterTools(){
 const q=document.getElementById('search').value.toLowerCase().trim();
 
 document.querySelectorAll('.tool').forEach(t=>{
-const matchCat=currentCategory==='All'||t.dataset.category===currentCategory;
-const matchText=t.dataset.name.toLowerCase().includes(q);
-t.style.display=matchCat&&matchText?'block':'none';
-});
+t.addEventListener('click',()=>{
+
+if(t.dataset.name==='Image Compressor'){
+window.location.href='/image-compressor.html';
+return;
 }
+
+openTool(t.dataset.name);
+
+});
+});
 
 document.getElementById('search').addEventListener('keydown',e=>{
 if(e.key==='Enter')filterTools();
