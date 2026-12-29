@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toolnova.kanaiyaj542.workers.dev/sitemap.xml
+Sitemap: https://tools.temanlyob-studio.store/sitemap.xml
