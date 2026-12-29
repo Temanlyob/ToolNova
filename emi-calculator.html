@@ -282,9 +282,9 @@ const tenureValue = tenureInput === '' ? NaN : Number(tenureInput);
 
       result.style.display = 'block';
 
-      if (!Number.isFinite(principal) || principal <= 0 ||
-          !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100 ||
-          !Number.isInteger(tenureValue) || tenureValue <= 0) {
+      if (!Number.isFinite(principal) || principal <= 0 || principal > 1000000000000 ||
+    !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100 ||
+    !Number.isInteger(tenureValue) || tenureValue <= 0 || tenureValue > 600) {
         result.innerHTML = '<p class="error">Please enter a valid loan amount, interest rate (0–100%) and whole-number tenure.</p>';
         return;
       }
