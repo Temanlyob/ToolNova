@@ -680,22 +680,22 @@ area.scrollIntoView({behavior:'smooth'});
 }
 
 document.querySelectorAll('.tool').forEach(t=>{
-t.addEventListener('click',()=>{
+  t.addEventListener('click',()=>{
 
-const pages={
-'Image Compressor':'/image-compressor',
-'Image Resizer':'/image-resizer',
-'Percentage Calculator':'/percentage-calculator'
-};
+    const pages={
+      'Image Compressor':'/image-compressor',
+      'Image Resizer':'/image-resizer',
+      'Percentage Calculator':'/percentage-calculator',
+      'GST Calculator':'/gst-calculator'
+    };
 
-if(pages[t.dataset.name]){
-window.location.href=pages[t.dataset.name];
-return;
-}
+    if(pages[t.dataset.name]){
+      window.location.href=pages[t.dataset.name];
+      return;
+    }
 
-openTool(t.dataset.name);
-
-});
+    openTool(t.dataset.name);
+  });
 });
 
 function show(v){
