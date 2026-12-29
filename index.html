@@ -619,7 +619,9 @@ const q=document.getElementById('search').value.toLowerCase().trim();
 
 document.querySelectorAll('.tool').forEach(t=>{
 const matchCat=currentCategory==='All'||t.dataset.category===currentCategory;
-const matchText=t.dataset.name.toLowerCase().includes(q);
+const matchText=(
+t.dataset.name+' '+t.querySelector('p').textContent
+).toLowerCase().includes(q);
 
 t.style.display=matchCat&&matchText?'block':'none';
 });
