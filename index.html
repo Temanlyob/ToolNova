@@ -682,13 +682,14 @@ area.scrollIntoView({behavior:'smooth'});
 document.querySelectorAll('.tool').forEach(t=>{
 t.addEventListener('click',()=>{
 
-if(t.dataset.name==='Image Compressor'){
-window.location.href='/image-compressor';
-return;
-}
+const pages={
+'Image Compressor':'/image-compressor',
+'Image Resizer':'/image-resizer',
+'Percentage Calculator':'/percentage-calculator'
+};
 
-if(t.dataset.name==='Image Resizer'){
-window.location.href='/image-resizer';
+if(pages[t.dataset.name]){
+window.location.href=pages[t.dataset.name];
 return;
 }
 
