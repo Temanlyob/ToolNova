@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Resize images online for free with ToolNova. Change image width and height, maintain aspect ratio, preview and download resized JPG, PNG and WebP images.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#635bff">
+
+<link rel="canonical" href="https://tools.temanlyob-studio.store/image-resizer">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Online Image Resizer - ToolNova">
+<meta property="og:description" content="Resize JPG, PNG and WebP images online with custom dimensions using ToolNova.">
+<meta property="og:url" content="https://tools.temanlyob-studio.store/image-resizer">
+
+<title>Free Online Image Resizer - ToolNova</title>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"ToolNova Image Resizer",
+  "applicationCategory":"MultimediaApplication",
+  "operatingSystem":"Any",
+  "url":"https://tools.temanlyob-studio.store/image-resizer",
+  "description":"Free online image resizer to resize JPG, PNG and WebP images with custom dimensions.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"INR"
+  }
+}
+</script>
+
+<!-- Google Tag Manager -->
+<script>
+(function(w,d,s,l,i){
+w[l]=w[l]||[];
+w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KZGG8P3Z');
+</script>
+<!-- End Google Tag Manager -->
+
+<style>
+*{
+box-sizing:border-box;
+margin:0;
+padding:0
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f7f8fc;
+color:#20243a;
+line-height:1.6
+}
+
+header{
+background:#fff;
+padding:17px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 2px 12px #0000000a
+}
+
+.logo{
+font-size:25px;
+font-weight:800;
+color:#635bff;
+text-decoration:none
+}
+
+.logo span{color:#22243a}
+
+.container{
+max-width:900px;
+margin:35px auto;
+padding:0 18px
+}
+
+.hero{
+text-align:center;
+padding:25px 10px 30px
+}
+
+.hero h1{
+font-size:clamp(27px,5vw,39px);
+margin-bottom:12px
+}
+
+.hero p{
+color:#777;
+max-width:650px;
+margin:auto
+}
+
+.card{
+background:#fff;
+border:1px solid #eee;
+border-radius:16px;
+padding:25px;
+box-shadow:0 5px 25px #00000008
+}
+
+.upload{
+border:2px dashed #c9c5ff;
+background:#fafaff;
+padding:35px 15px;
+text-align:center;
+border-radius:12px;
+cursor:pointer
+}
+
+.upload-icon{
+font-size:42px;
+margin-bottom:8px
+}
+
+.upload p{color:#777;font-size:14px}
+
+input[type=file]{display:none}
+
+label{
+display:block;
+font-weight:bold;
+font-size:14px;
+margin:17px 0 7px
+}
+
+input[type=number],select{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+font-size:15px;
+background:white
+}
+
+.dimensions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px
+}
+
+.checkbox{
+display:flex;
+align-items:center;
+gap:9px;
+margin-top:17px;
+font-size:14px
+}
+
+.checkbox input{width:17px;height:17px}
+
+button{
+border:0;
+background:#635bff;
+color:white;
+padding:13px 20px;
+border-radius:9px;
+font-weight:bold;
+cursor:pointer
+}
+
+button:hover{background:#5048df}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed
+}
+
+.primary{
+width:100%;
+margin-top:22px
+}
+
+.preview{
+margin-top:22px;
+text-align:center;
+display:none
+}
+
+.preview img{
+max-width:100%;
+max-height:350px;
+object-fit:contain;
+border-radius:10px;
+border:1px solid #eee
+}
+
+.details{
+margin-top:10px;
+color:#777;
+font-size:13px
+}
+
+.result{
+margin-top:18px;
+padding:15px;
+background:#f4f3ff;
+border-radius:10px;
+display:none
+}
+
+.download{
+display:inline-block;
+text-decoration:none;
+background:#635bff;
+color:white;
+padding:12px 18px;
+border-radius:8px;
+margin-top:12px;
+font-weight:bold
+}
+
+.content{
+background:white;
+padding:24px;
+border:1px solid #eee;
+border-radius:14px;
+margin-top:25px
+}
+
+.content h2{margin-bottom:12px}
+.content h3{margin:20px 0 7px}
+.content p,.content li{color:#666}
+.content ul,.content ol{padding-left:22px}
+
+footer{
+text-align:center;
+background:#20243a;
+color:#ddd;
+padding:28px 12px;
+margin-top:45px;
+font-size:13px
+}
+
+footer a{color:#ddd;margin:0 7px}
+
+@media(max-width:550px){
+.card{padding:17px}
+.dimensions{gap:9px}
+.upload{padding:25px 10px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZGG8P3Z"
+height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header>
+<a href="/" class="logo">Tool<span>Nova</span></a>
+<a href="/" style="color:#635bff;text-decoration:none;font-size:14px">← All Tools</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<h1>Free Online Image Resizer</h1>
+<p>Resize your images to custom dimensions in seconds. Upload JPG, PNG or WebP images, adjust the size and download your resized image.</p>
+</section>
+
+<section class="card">
+
+<label class="upload" for="imageInput">
+<div class="upload-icon">🖼️</div>
+<strong>Choose an Image</strong>
+<p>Click here to upload JPG, PNG or WebP</p>
+<p>Maximum file size: 20 MB</p>
+</label>
+
+<input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+
+<div id="fileInfo" class="details"></div>
+
+<div class="dimensions">
+<div>
+<label for="width">Width (pixels)</label>
+<input type="number" id="width" min="1" max="10000" placeholder="Width">
+</div>
+
+<div>
+<label for="height">Height (pixels)</label>
+<input type="number" id="height" min="1" max="10000" placeholder="Height">
+</div>
+</div>
+
+<label class="checkbox">
+<input type="checkbox" id="aspect" checked>
+Maintain aspect ratio
+</label>
+
+<label for="format">Output Format</label>
+<select id="format">
+<option value="original">Keep original format</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WebP</option>
+</select>
+
+<label for="quality">Image Quality: <span id="qualityValue">90%</span></label>
+<input type="range" id="quality" min="10" max="100" value="90" style="width:100%">
+
+<button class="primary" id="resizeBtn" disabled>Resize Image</button>
+
+<div class="preview" id="preview">
+<h3>Image Preview</h3>
+<img id="previewImage" alt="Resized image preview">
+<p class="details" id="previewDetails"></p>
+</div>
+
+<div class="result" id="result" aria-live="polite"></div>
+
+</section>
+
+<section class="content">
+
+<h2>How to Resize an Image Online</h2>
+<ol>
+<li>Click Choose an Image and select a JPG, PNG or WebP file.</li>
+<li>Enter your preferred image width and height in pixels.</li>
+<li>Keep Maintain Aspect Ratio enabled to preserve image proportions.</li>
+<li>Select an output format and image quality.</li>
+<li>Click Resize Image to process your image.</li>
+<li>Preview and download the resized image.</li>
+</ol>
+
+<h2 style="margin-top:25px">Features of ToolNova Image Resizer</h2>
+
+<h3>Custom Image Dimensions</h3>
+<p>Enter the exact width and height you need. The image is resized to the selected pixel dimensions.</p>
+
+<h3>Maintain Aspect Ratio</h3>
+<p>Keep the aspect ratio option enabled to automatically calculate the other dimension when you change the width or height.</p>
+
+<h3>Multiple Image Formats</h3>
+<p>Choose JPG, PNG or WebP as the output format, or keep the original format.</p>
+
+<h3>Image Quality Control</h3>
+<p>Adjust the quality setting when exporting JPG or WebP images. PNG output does not use the quality slider.</p>
+
+<h3>Private Browser Processing</h3>
+<p>Your selected image is processed locally in your browser using the HTML Canvas API. ToolNova does not upload the image to its own processing server.</p>
+
+<h2 style="margin-top:25px">Frequently Asked Questions</h2>
+
+<h3>1. Is this image resizer free?</h3>
+<p>Yes. ToolNova Image Resizer is free to use.</p>
+
+<h3>2. Which image formats are supported?</h3>
+<p>You can upload JPG, PNG and WebP images.</p>
+
+<h3>3. Can I resize an image to custom dimensions?</h3>
+<p>Yes. Enter your preferred width and height in pixels.</p>
+
+<h3>4. What does maintain aspect ratio mean?</h3>
+<p>It keeps the original image proportions when you change one dimension, helping avoid unwanted stretching.</p>
+
+<h3>5. Does resizing reduce image quality?</h3>
+<p>Changing dimensions can affect image detail. The output quality setting is available for JPG and WebP formats.</p>
+
+<h3>6. Are my images uploaded to a server?</h3>
+<p>No. Image resizing is performed locally in your browser.</p>
+
+<h3>7. Can I use this tool on mobile?</h3>
+<p>Yes. The page is designed to work on supported mobile and desktop browsers.</p>
+
+<h3>8. What is the maximum image size?</h3>
+<p>The upload limit is 20 MB. Very large image dimensions may also be restricted by your browser's available memory.</p>
+
+</section>
+</main>
+
+<footer>
+<strong>ToolNova</strong><br>
+Free online tools for everyday tasks.<br>
+© 2026 ToolNova. All rights reserved.<br>
+<a href="/">Home</a>
+<a href="/privacy.html">Privacy Policy</a>
+<a href="/terms.html">Terms</a>
+<a href="/disclaimer.html">Disclaimer</a>
+</footer>
+
+<script>
+const imageInput=document.getElementById('imageInput');
+const widthInput=document.getElementById('width');
+const heightInput=document.getElementById('height');
+const aspectInput=document.getElementById('aspect');
+const formatInput=document.getElementById('format');
+const qualityInput=document.getElementById('quality');
+const resizeBtn=document.getElementById('resizeBtn');
+
+let selectedImage=null;
+let originalWidth=0;
+let originalHeight=0;
+let originalURL=null;
+let outputURL=null;
+
+qualityInput.addEventListener('input',()=>{
+document.getElementById('qualityValue').textContent=qualityInput.value+'%';
+});
+
+imageInput.addEventListener('change',()=>{
+const file=imageInput.files[0];
+
+if(!file)return;
+
+const validTypes=['image/jpeg','image/png','image/webp'];
+
+if(!validTypes.includes(file.type)){
+alert('Please select a JPG, PNG or WebP image.');
+imageInput.value='';
+return;
+}
+
+if(file.size>20*1024*1024){
+alert('Image size must be 20 MB or less.');
+imageInput.value='';
+return;
+}
+
+if(originalURL)URL.revokeObjectURL(originalURL);
+if(outputURL)URL.revokeObjectURL(outputURL);
+
+originalURL=URL.createObjectURL(file);
+outputURL=null;
+
+const img=new Image();
+
+img.onload=()=>{
+selectedImage=img;
+originalWidth=img.naturalWidth;
+originalHeight=img.naturalHeight;
+
+widthInput.value=originalWidth;
+heightInput.value=originalHeight;
+
+document.getElementById('fileInfo').textContent=
+file.name+' | '+originalWidth+' × '+originalHeight+' px | '+formatSize(file.size);
+
+document.getElementById('preview').style.display='none';
+document.getElementById('result').style.display='none';
+
+resizeBtn.disabled=false;
+URL.revokeObjectURL(originalURL);
+originalURL=null;
+};
+
+img.onerror=()=>{
+alert('Unable to load this image.');
+resizeBtn.disabled=true;
+};
+
+img.src=originalURL;
+});
+
+widthInput.addEventListener('input',()=>{
+if(!selectedImage||!aspectInput.checked)return;
+
+const w=Number(widthInput.value);
+
+if(w>0&&w<=10000){
+heightInput.value=Math.max(1,Math.round(w*originalHeight/originalWidth));
+}
+});
+
+heightInput.addEventListener('input',()=>{
+if(!selectedImage||!aspectInput.checked)return;
+
+const h=Number(heightInput.value);
+
+if(h>0&&h<=10000){
+widthInput.value=Math.max(1,Math.round(h*originalWidth/originalHeight));
+}
+});
+
+function formatSize(bytes){
+if(bytes<1024)return bytes+' bytes';
+if(bytes<1024*1024)return (bytes/1024).toFixed(2)+' KB';
+return (bytes/(1024*1024)).toFixed(2)+' MB';
+}
+
+resizeBtn.addEventListener('click',()=>{
+if(!selectedImage){
+alert('Please select an image first.');
+return;
+}
+
+const width=Number(widthInput.value);
+const height=Number(heightInput.value);
+
+if(!Number.isInteger(width)||!Number.isInteger(height)||
+width<1||height<1||width>10000||height>10000){
+alert('Enter valid dimensions between 1 and 10000 pixels.');
+return;
+}
+
+if(width*height>40000000){
+alert('Dimensions are too large. Please choose smaller dimensions.');
+return;
+}
+
+const canvas=document.createElement('canvas');
+canvas.width=width;
+canvas.height=height;
+
+const ctx=canvas.getContext('2d');
+
+if(!ctx){
+alert('Your browser does not support image resizing.');
+return;
+}
+
+const format=formatInput.value==='original'
+?imageInput.files[0].type
+:formatInput.value;
+
+const quality=Number(qualityInput.value)/100;
+
+if(format==='image/jpeg'){
+ctx.fillStyle='#ffffff';
+ctx.fillRect(0,0,width,height);
+}
+
+ctx.drawImage(selectedImage,0,0,width,height);
+
+resizeBtn.disabled=true;
+resizeBtn.textContent='Processing...';
+
+canvas.toBlob(blob=>{
+resizeBtn.disabled=false;
+resizeBtn.textContent='Resize Image';
+
+if(!blob){
+alert('Unable to resize image. Please try again.');
+return;
+}
+
+if(outputURL)URL.revokeObjectURL(outputURL);
+outputURL=URL.createObjectURL(blob);
+
+const preview=document.getElementById('preview');
+const previewImage=document.getElementById('previewImage');
+
+previewImage.src=outputURL;
+document.getElementById('previewDetails').textContent=
+width+' × '+height+' pixels | '+formatSize(blob.size);
+
+preview.style.display='block';
+
+const extension={
+'image/jpeg':'jpg',
+'image/png':'png',
+'image/webp':'webp'
+}[format]||'png';
+
+const result=document.getElementById('result');
+result.style.display='block';
+result.replaceChildren();
+
+const message=document.createElement('p');
+message.textContent='Image resized successfully!';
+result.appendChild(message);
+
+const link=document.createElement('a');
+link.className='download';
+link.href=outputURL;
+link.download='toolnova-resized-image.'+extension;
+link.textContent='Download Resized Image';
+
+result.appendChild(link);
+
+preview.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+},format,quality);
+});
+
+window.addEventListener('beforeunload',()=>{
+if(originalURL)URL.revokeObjectURL(originalURL);
+if(outputURL)URL.revokeObjectURL(outputURL);
+});
+</script>
+
+</body>
+</html>
