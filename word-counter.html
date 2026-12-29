@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free Online Word Counter - Count Words and Characters | ToolNova</title>
+  <meta name="description" content="Count words, characters, sentences and paragraphs online for free. Check reading time with ToolNova's live word counter.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.temanlyob-studio.store/word-counter">
+
+  <!-- Google Tag Manager -->
+  <script>
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+  f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KZGG8P3Z');
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6fb;
+      color: #25283a;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #fff;
+      padding: 17px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+
+    header a {
+      color: #5546e8;
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 35px auto;
+      padding: 0 16px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
+    .intro {
+      text-align: center;
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.04);
+    }
+
+    h2 { font-size: 19px; margin-top: 0; }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.6;
+      resize: vertical;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea:focus {
+      outline: 2px solid #5546e8;
+      border-color: transparent;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: #f1f0ff;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: #4435c9;
+    }
+
+    .stat span {
+      font-size: 13px;
+      color: #666;
+    }
+
+    button {
+      background: #5546e8;
+      color: white;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 14px;
+      margin-right: 7px;
+    }
+
+    button:hover { background: #4033c7; }
+
+    .secondary { background: #666; }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #5546e8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #5546e8;
+      text-decoration: none;
+      margin: 0 7px;
+    }
+
+    @media(max-width:500px) {
+      h1 { font-size: 24px; }
+      .card { padding: 16px; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px 5px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZGG8P3Z"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+
+  <header>
+    <a href="/">ToolNova</a>
+  </header>
+
+  <main>
+
+    <a href="/" class="back">← Back to Home</a>
+
+    <h1>Free Online Word Counter</h1>
+
+    <p class="intro">
+      Count words, characters, sentences and paragraphs instantly.
+    </p>
+
+    <section class="card">
+      <h2>Enter or Paste Your Text</h2>
+
+      <textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
+
+      <button class="secondary" onclick="clearText()">Clear Text</button>
+      <button onclick="copyText()">Copy Text</button>
+
+      <div class="stats">
+        <div class="stat">
+          <strong id="words">0</strong>
+          <span>Words</span>
+        </div>
+
+        <div class="stat">
+          <strong id="characters">0</strong>
+          <span>Characters</span>
+        </div>
+
+        <div class="stat">
+          <strong id="noSpaces">0</strong>
+          <span>Characters Without Spaces</span>
+        </div>
+
+        <div class="stat">
+          <strong id="sentences">0</strong>
+          <span>Sentences</span>
+        </div>
+
+        <div class="stat">
+          <strong id="paragraphs">0</strong>
+          <span>Paragraphs</span>
+        </div>
+
+        <div class="stat">
+          <strong id="readingTime">0 min</strong>
+          <span>Estimated Reading Time</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How to Use the Word Counter</h2>
+
+      <p>Type or paste your content into the text box. The word
+      counter automatically calculates the number of words,
+      characters, sentences and paragraphs.</p>
+
+      <h3>What is a word count?</h3>
+      <p>Word count tells you how many words are present in a
+      piece of text. It is useful for essays, articles, assignments,
+      blogs and social media posts.</p>
+
+      <h3>What is character count?</h3>
+      <p>Character count includes letters, numbers, punctuation
+      and spaces. The separate count without spaces excludes
+      whitespace characters.</p>
+
+      <h3>What is reading time?</h3>
+      <p>Reading time is an estimate based on an average reading
+      speed of 200 words per minute.</p>
+    </section>
+
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Is this word counter free?</h3>
+      <p>Yes. ToolNova's online word counter is free to use.</p>
+
+      <h3>Does it count characters with spaces?</h3>
+      <p>Yes. It shows character counts both with and without
+      whitespace.</p>
+
+      <h3>Does the counter update automatically?</h3>
+      <p>Yes. Results update as you type or paste text.</p>
+
+      <h3>Is my text uploaded?</h3>
+      <p>No. Text analysis happens in your browser using JavaScript.
+      This page does not send the text to a server.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 ToolNova. All rights reserved.</p>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms</a>
+    <a href="/disclaimer">Disclaimer</a>
+  </footer>
+
+  <script>
+    const textInput = document.getElementById('textInput');
+
+    function updateCount() {
+      const text = textInput.value;
+
+      const words = text.trim()
+        ? (text.match(/\S+/g) || []).length
+        : 0;
+
+      const characters = text.length;
+
+      const noSpaces = text.replace(/\s/g, '').length;
+
+      const sentenceMatches = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+      const sentences = sentenceMatches.filter(s => s.trim()).length;
+
+      const paragraphs = text.trim()
+        ? text.trim().split(/\n\s*\n/).filter(p => p.trim()).length
+        : 0;
+
+      const minutes = words === 0 ? 0 : Math.ceil(words / 200);
+
+      document.getElementById('words').textContent = words;
+      document.getElementById('characters').textContent = characters;
+      document.getElementById('noSpaces').textContent = noSpaces;
+      document.getElementById('sentences').textContent = sentences;
+      document.getElementById('paragraphs').textContent = paragraphs;
+      document.getElementById('readingTime').textContent =
+        minutes + (minutes === 1 ? ' min' : ' min');
+    }
+
+    function clearText() {
+      textInput.value = '';
+      updateCount();
+    }
+
+    async function copyText() {
+      if (!textInput.value) {
+        alert('Please enter some text first.');
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(textInput.value);
+        alert('Text copied successfully!');
+      } catch (error) {
+        textInput.select();
+        document.execCommand('copy');
+        alert('Text copied!');
+      }
+    }
+
+    textInput.addEventListener('input', updateCount);
+
+    updateCount();
+  </script>
+
+</body>
+</html>
