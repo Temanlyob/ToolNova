@@ -681,11 +681,19 @@ area.scrollIntoView({behavior:'smooth'});
 
 document.querySelectorAll('.tool').forEach(t=>{
 t.addEventListener('click',()=>{
+
 if(t.dataset.name==='Image Compressor'){
-window.location.href='/image-compressor.html';
+window.location.href='/image-compressor';
 return;
 }
+
+if(t.dataset.name==='Image Resizer'){
+window.location.href='/image-resizer';
+return;
+}
+
 openTool(t.dataset.name);
+
 });
 });
 
