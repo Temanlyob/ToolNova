@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free QR Code Generator Online - Create and Download QR | ToolNova</title>
+  <meta name="description" content="Create QR codes online for free. Generate QR codes for URLs, text, Wi-Fi, email and phone numbers. Customize size and download as PNG.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.temanlyob-studio.store/qr-code-generator">
+
+  <!-- Google Tag Manager -->
+  <script>
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+  f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KZGG8P3Z');
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6fb;
+      color: #25283a;
+      line-height: 1.6;
+    }
+
+    header {
+      background: white;
+      padding: 17px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+
+    header a {
+      color: #5546e8;
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 35px auto;
+      padding: 0 16px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
+    .intro {
+      text-align: center;
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.04);
+    }
+
+    h2 { font-size: 19px; margin-top: 0; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 13px 0 5px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font-size: 15px;
+      background: white;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      font-family: Arial, sans-serif;
+    }
+
+    button {
+      background: #5546e8;
+      color: white;
+      border: none;
+      padding: 12px 19px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 17px;
+      margin-right: 7px;
+    }
+
+    button:hover { background: #4033c7; }
+
+    .secondary { background: #666; }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #5546e8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .qr-result {
+      display: none;
+      text-align: center;
+      background: #f1f0ff;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    #qrcode {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 15px auto;
+      min-height: 20px;
+      overflow: auto;
+    }
+
+    #qrcode img, #qrcode canvas {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .error {
+      color: #c62828;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .hidden { display: none; }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #5546e8;
+      text-decoration: none;
+      margin: 0 7px;
+    }
+
+    @media(max-width:500px) {
+      h1 { font-size: 24px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZGG8P3Z"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+
+  <header>
+    <a href="/">ToolNova</a>
+  </header>
+
+  <main>
+
+    <a href="/" class="back">← Back to Home</a>
+
+    <h1>Free Online QR Code Generator</h1>
+
+    <p class="intro">
+      Create and download QR codes for text, URLs, Wi-Fi, email and phone numbers.
+    </p>
+
+    <section class="card">
+
+      <h2>Create Your QR Code</h2>
+
+      <label for="qrType">QR Code Type</label>
+      <select id="qrType">
+        <option value="text">Text or Website URL</option>
+        <option value="wifi">Wi-Fi Details</option>
+        <option value="email">Email Address</option>
+        <option value="phone">Phone Number</option>
+      </select>
+
+      <div id="textFields">
+        <label for="textValue">Enter Text or URL</label>
+        <textarea id="textValue" placeholder="Enter your text or website URL here..."></textarea>
+      </div>
+
+      <div id="wifiFields" class="hidden">
+        <label for="wifiName">Wi-Fi Network Name (SSID)</label>
+        <input type="text" id="wifiName" placeholder="Enter Wi-Fi name">
+
+        <label for="wifiPassword">Wi-Fi Password</label>
+        <input type="text" id="wifiPassword" placeholder="Enter Wi-Fi password">
+
+        <label for="wifiSecurity">Security Type</label>
+        <select id="wifiSecurity">
+          <option value="WPA">WPA/WPA2</option>
+          <option value="WEP">WEP</option>
+          <option value="nopass">No Password</option>
+        </select>
+      </div>
+
+      <div id="emailFields" class="hidden">
+        <label for="emailAddress">Email Address</label>
+        <input type="email" id="emailAddress" placeholder="example@email.com">
+
+        <label for="emailSubject">Subject (Optional)</label>
+        <input type="text" id="emailSubject" placeholder="Email subject">
+
+        <label for="emailBody">Message (Optional)</label>
+        <textarea id="emailBody" placeholder="Your message..."></textarea>
+      </div>
+
+      <div id="phoneFields" class="hidden">
+        <label for="phoneNumber">Phone Number</label>
+        <input type="tel" id="phoneNumber" placeholder="+91 9876543210">
+      </div>
+
+      <label for="qrSize">QR Code Size</label>
+      <select id="qrSize">
+        <option value="128">128 × 128</option>
+        <option value="200" selected>200 × 200</option>
+        <option value="256">256 × 256</option>
+        <option value="320">320 × 320</option>
+        <option value="400">400 × 400</option>
+      </select>
+
+      <button onclick="generateQR()">Generate QR Code</button>
+
+      <p id="error" class="error" role="alert"></p>
+
+      <div class="qr-result" id="qrResult">
+        <h3>Your QR Code</h3>
+        <div id="qrcode"></div>
+        <button onclick="downloadQR()">Download PNG</button>
+      </div>
+
+    </section>
+
+    <section class="card">
+      <h2>How to Use the QR Code Generator</h2>
+
+      <p>Select the type of QR code you want to create. Enter
+      the required information, choose a size and click Generate
+      QR Code. Download the generated image as a PNG file.</p>
+
+      <h3>What is a QR code?</h3>
+      <p>A QR code is a two-dimensional barcode that can store
+      information such as website links, text and contact details.</p>
+
+      <h3>Where are QR codes used?</h3>
+      <p>QR codes are commonly used for websites, payments,
+      product information, Wi-Fi access, menus and contact sharing.</p>
+
+      <h3>Can I create a Wi-Fi QR code?</h3>
+      <p>Yes. Enter your network name, password and security type
+      to create a QR code for connecting to Wi-Fi.</p>
+    </section>
+
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Is this QR code generator free?</h3>
+      <p>Yes. ToolNova's QR code generator is free to use.</p>
+
+      <h3>Can I download the QR code?</h3>
+      <p>Yes. You can download your QR code as a PNG image.</p>
+
+      <h3>Does the QR code expire?</h3>
+      <p>No. The QR code image itself does not expire. However,
+      a website or other destination encoded in it may change.</p>
+
+      <h3>Is my information uploaded?</h3>
+      <p>QR code generation happens in your browser. The entered
+      information is not sent to ToolNova's server. Avoid sharing
+      sensitive information in QR codes.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 ToolNova. All rights reserved.</p>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms</a>
+    <a href="/disclaimer">Disclaimer</a>
+  </footer>
+
+  <script>
+    const qrType = document.getElementById('qrType');
+
+    qrType.addEventListener('change', () => {
+      document.getElementById('textFields').classList.toggle(
+        'hidden', qrType.value !== 'text'
+      );
+
+      document.getElementById('wifiFields').classList.toggle(
+        'hidden', qrType.value !== 'wifi'
+      );
+
+      document.getElementById('emailFields').classList.toggle(
+        'hidden', qrType.value !== 'email'
+      );
+
+      document.getElementById('phoneFields').classList.toggle(
+        'hidden', qrType.value !== 'phone'
+      );
+
+      document.getElementById('error').textContent = '';
+      document.getElementById('qrResult').style.display = 'none';
+    });
+
+    function escapeWifi(value) {
+      return value.replace(/([\\;,":])/g, '\\$1');
+    }
+
+    function getQRContent() {
+      const type = qrType.value;
+
+      if (type === 'text') {
+        const value = document.getElementById('textValue').value.trim();
+
+        if (!value) throw new Error('Please enter some text or a URL.');
+
+        return value;
+      }
+
+      if (type === 'wifi') {
+        const name = document.getElementById('wifiName').value.trim();
+        const password = document.getElementById('wifiPassword').value;
+        const security = document.getElementById('wifiSecurity').value;
+
+        if (!name) throw new Error('Please enter your Wi-Fi network name.');
+
+        if (security !== 'nopass' && !password) {
+          throw new Error('Please enter your Wi-Fi password.');
+        }
+
+        return 'WIFI:T:' + security +
+          ';S:' + escapeWifi(name) +
+          ';P:' + escapeWifi(password) +
+          ';;';
+      }
+
+      if (type === 'email') {
+        const address = document.getElementById('emailAddress').value.trim();
+        const subject = document.getElementById('emailSubject').value;
+        const body = document.getElementById('emailBody').value;
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+          throw new Error('Please enter a valid email address.');
+        }
+
+        return 'mailto:' + address +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(body);
+      }
+
+      if (type === 'phone') {
+        const number = document.getElementById('phoneNumber').value.trim();
+
+        if (!/^\+?[0-9\s().-]{7,20}$/.test(number)) {
+          throw new Error('Please enter a valid phone number.');
+        }
+
+        return 'tel:' + number.replace(/[\s().-]/g, '');
+      }
+    }
+
+    function generateQR() {
+      const error = document.getElementById('error');
+      const qrResult = document.getElementById('qrResult');
+      const container = document.getElementById('qrcode');
+
+      error.textContent = '';
+      qrResult.style.display = 'none';
+      container.innerHTML = '';
+
+      try {
+        if (typeof QRCode === 'undefined') {
+          throw new Error('QR library could not load. Check your internet connection and try again.');
+        }
+
+        const content = getQRContent();
+        const size = Number(document.getElementById('qrSize').value);
+
+        new QRCode(container, {
+          text: content,
+          width: size,
+          height: size,
+          colorDark: '#000000',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+
+        qrResult.style.display = 'block';
+
+      } catch (err) {
+        error.textContent = err.message || 'Unable to generate QR code.';
+      }
+    }
+
+    function downloadQR() {
+      const container = document.getElementById('qrcode');
+      const canvas = container.querySelector('canvas');
+      const img = container.querySelector('img');
+
+      let imageURL = '';
+
+      if (canvas) {
+        imageURL = canvas.toDataURL('image/png');
+      } else if (img && img.src) {
+        imageURL = img.src;
+      }
+
+      if (!imageURL) {
+        document.getElementById('error').textContent =
+          'Generate a QR code first.';
+        return;
+      }
+
+      const link = document.createElement('a');
+      link.href = imageURL;
+      link.download = 'toolnova-qr-code.png';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+  </script>
+
+</body>
+</html>
