@@ -261,14 +261,6 @@ font-size:12px;
 margin-top:6px;
 }
 
-.quality-row{
-display:flex;
-justify-content:space-between;
-gap:10px;
-font-size:13px;
-color:#666;
-}
-
 input[type=range]{
 width:100%;
 accent-color:#635bff;
@@ -317,6 +309,41 @@ color:#635bff;
 overflow-wrap:anywhere;
 }
 
+.preview-section{
+display:none;
+margin-top:20px;
+}
+
+.preview-section h3{
+font-size:18px;
+margin-bottom:10px;
+}
+
+.preview-card{
+background:#f8f8fc;
+border:1px solid #eee;
+border-radius:12px;
+padding:12px;
+min-width:0;
+}
+
+.preview-card img{
+display:block;
+width:100%;
+height:210px;
+object-fit:contain;
+background:white;
+border-radius:8px;
+margin-top:9px;
+}
+
+.preview-card p{
+font-size:13px;
+margin-top:7px;
+color:#666;
+overflow-wrap:anywhere;
+}
+
 .results{
 display:none;
 margin-top:25px;
@@ -333,30 +360,6 @@ font-size:20px;
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
 gap:15px;
-}
-
-.preview-card{
-background:#f8f8fc;
-border:1px solid #eee;
-border-radius:12px;
-padding:12px;
-min-width:0;
-}
-
-.preview-card img{
-width:100%;
-height:190px;
-object-fit:contain;
-background:white;
-border-radius:8px;
-margin-top:9px;
-}
-
-.preview-card p{
-font-size:13px;
-margin-top:7px;
-color:#666;
-overflow-wrap:anywhere;
 }
 
 .stats{
@@ -477,10 +480,6 @@ padding:25px 10px;
 grid-template-columns:1fr;
 }
 
-.preview-card img{
-height:210px;
-}
-
 .download{
 width:100%;
 }
@@ -539,6 +538,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
 
 <div id="fileInfo" class="details" aria-live="polite"></div>
 
+<!-- Original preview is now independent of resize results -->
+<div id="originalPreviewSection" class="preview-section">
+<h3>Original Image Preview</h3>
+<div class="preview-card">
+<img id="originalPreview" alt="Original image preview">
+<p id="originalDetails"></p>
+</div>
+</div>
+
 <label for="preset">Quick Size Presets</label>
 <select id="preset">
 <option value="">Choose a preset (optional)</option>
@@ -589,19 +597,14 @@ Quality settings apply to JPG and WebP. PNG encoding generally ignores the quali
 
 <div id="status" role="status" aria-live="polite"></div>
 
+<!-- Resized image results only -->
 <div class="results" id="results">
 
-<h3>Resize Results</h3>
+<h3>Resized Image Result</h3>
 
 <div class="preview-grid">
 
-<div class="preview-card" id="originalCard">
-<strong>Original Image</strong>
-<img id="originalPreview" alt="Original image preview">
-<p id="originalDetails"></p>
-</div>
-
-<div class="preview-card" id="resizedCard" style="display:none">
+<div class="preview-card" id="resizedCard">
 <strong>Resized Image</strong>
 <img id="previewImage" alt="Resized image preview">
 <p id="previewDetails"></p>
@@ -725,6 +728,10 @@ const preset = document.getElementById('preset');
 const fileInfo = document.getElementById('fileInfo');
 const statusBox = document.getElementById('status');
 const results = document.getElementById('results');
+
+const originalPreviewSection =
+  document.getElementById('originalPreviewSection');
+
 const originalPreview = document.getElementById('originalPreview');
 const previewImage = document.getElementById('previewImage');
 const originalDetails = document.getElementById('originalDetails');
@@ -732,8 +739,6 @@ const previewDetails = document.getElementById('previewDetails');
 const stats = document.getElementById('stats');
 const downloadBtn = document.getElementById('downloadBtn');
 const formatNote = document.getElementById('formatNote');
-const originalCard = document.getElementById('originalCard');
-const resizedCard = document.getElementById('resizedCard');
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_DIMENSION = 10000;
@@ -779,9 +784,7 @@ function clearOutput(){
   downloadBtn.removeAttribute('href');
   downloadBtn.removeAttribute('download');
 
-  resizedCard.style.display = 'none';
-
-  results.style.display = originalImage ? 'block' : 'none';
+  results.style.display = 'none';
 }
 
 function resetCurrentImage(){
@@ -802,8 +805,7 @@ function resetCurrentImage(){
   originalPreview.removeAttribute('src');
   originalDetails.textContent = '';
 
-  originalCard.style.display = '';
-  resizedCard.style.display = 'none';
+  originalPreviewSection.style.display = 'none';
 
   resizeBtn.disabled = true;
   resizeBtn.textContent = 'Resize Image';
@@ -977,8 +979,6 @@ async function selectImage(file){
     widthInput.value = w;
     heightInput.value = h;
 
-    // Independent data URL prevents original preview from
-    // depending on the lifetime of the object URL.
     originalPreview.src = originalDataURL;
 
     originalDetails.textContent =
@@ -987,10 +987,11 @@ async function selectImage(file){
     fileInfo.textContent =
       file.name + ' | ' + w + ' × ' + h + ' px | ' + formatSize(file.size);
 
-    // Show the original preview immediately after selection.
-    results.style.display = 'block';
-    originalCard.style.display = '';
-    resizedCard.style.display = 'none';
+    // Independent preview: visible immediately after image selection.
+    originalPreviewSection.style.display = 'block';
+
+    // Resized result remains hidden until resizing succeeds.
+    results.style.display = 'none';
 
     resizeBtn.disabled = false;
 
@@ -1077,6 +1078,7 @@ dropZone.addEventListener('drop',event=>{
   const file = event.dataTransfer.files[0];
 
   if(file){
+    imageInput.value = '';
     selectImage(file);
   }
 });
@@ -1168,10 +1170,6 @@ resizeBtn.addEventListener('click',async()=>{
       width + ' × ' + height + ' px | ' +
       formatSize(blob.size) + ' | ' +
       getFormatName(actualFormat);
-
-    // Show both original and resized previews.
-    originalCard.style.display = '';
-    resizedCard.style.display = '';
 
     const originalSize = file.size;
     const difference = originalSize - blob.size;
