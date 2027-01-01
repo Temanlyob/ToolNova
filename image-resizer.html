@@ -595,13 +595,13 @@ Quality settings apply to JPG and WebP. PNG encoding generally ignores the quali
 
 <div class="preview-grid">
 
-<div class="preview-card">
+<div class="preview-card" id="originalCard">
 <strong>Original Image</strong>
 <img id="originalPreview" alt="Original image preview">
 <p id="originalDetails"></p>
 </div>
 
-<div class="preview-card">
+<div class="preview-card" id="resizedCard" style="display:none">
 <strong>Resized Image</strong>
 <img id="previewImage" alt="Resized image preview">
 <p id="previewDetails"></p>
@@ -732,6 +732,8 @@ const previewDetails = document.getElementById('previewDetails');
 const stats = document.getElementById('stats');
 const downloadBtn = document.getElementById('downloadBtn');
 const formatNote = document.getElementById('formatNote');
+const originalCard = document.getElementById('originalCard');
+const resizedCard = document.getElementById('resizedCard');
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_DIMENSION = 10000;
@@ -766,8 +768,6 @@ function showStatus(message){
   statusBox.textContent = message;
 }
 
-/* Clears only the generated output.
-   The original image preview must remain available. */
 function clearOutput(){
   revokeURL(outputURL);
   outputURL = null;
@@ -775,10 +775,13 @@ function clearOutput(){
   previewImage.removeAttribute('src');
   previewDetails.textContent = '';
   stats.textContent = '';
+
   downloadBtn.removeAttribute('href');
   downloadBtn.removeAttribute('download');
 
-  results.style.display = 'none';
+  resizedCard.style.display = 'none';
+
+  results.style.display = originalImage ? 'block' : 'none';
 }
 
 function resetCurrentImage(){
@@ -789,7 +792,6 @@ function resetCurrentImage(){
   originalWidth = 0;
   originalHeight = 0;
 
-  // Allow a new image to be processed immediately.
   isProcessing = false;
 
   revokeURL(originalURL);
@@ -797,9 +799,11 @@ function resetCurrentImage(){
 
   clearOutput();
 
-  // Clear the original preview only when changing/resetting images.
   originalPreview.removeAttribute('src');
   originalDetails.textContent = '';
+
+  originalCard.style.display = '';
+  resizedCard.style.display = 'none';
 
   resizeBtn.disabled = true;
   resizeBtn.textContent = 'Resize Image';
@@ -838,6 +842,19 @@ function loadImage(url){
     img.onerror = () => reject(new Error('Unable to load this image.'));
 
     img.src = url;
+  });
+}
+
+function readFileAsDataURL(file){
+  return new Promise((resolve,reject)=>{
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(
+      new Error('Unable to read the original image.')
+    );
+
+    reader.readAsDataURL(file);
   });
 }
 
@@ -903,7 +920,7 @@ function updateDimensions(source){
   }
 }
 
-function selectImage(file){
+async function selectImage(file){
   resetCurrentImage();
 
   const currentVersion = selectionVersion;
@@ -932,7 +949,9 @@ function selectImage(file){
 
   showStatus('Loading image...');
 
-  loadImage(url).then(img=>{
+  try{
+    const img = await loadImage(url);
+
     if(currentVersion !== selectionVersion) return;
 
     const w = img.naturalWidth;
@@ -946,6 +965,10 @@ function selectImage(file){
       throw new Error('Image has too many pixels. Please choose a smaller image.');
     }
 
+    const originalDataURL = await readFileAsDataURL(file);
+
+    if(currentVersion !== selectionVersion) return;
+
     selectedFile = file;
     originalImage = img;
     originalWidth = w;
@@ -954,26 +977,35 @@ function selectImage(file){
     widthInput.value = w;
     heightInput.value = h;
 
-    originalPreview.src = originalURL;
-
-    fileInfo.textContent =
-      file.name + ' | ' + w + ' × ' + h + ' px | ' + formatSize(file.size);
+    // Independent data URL prevents original preview from
+    // depending on the lifetime of the object URL.
+    originalPreview.src = originalDataURL;
 
     originalDetails.textContent =
       'Dimensions: ' + w + ' × ' + h + ' px | Size: ' + formatSize(file.size);
 
+    fileInfo.textContent =
+      file.name + ' | ' + w + ' × ' + h + ' px | ' + formatSize(file.size);
+
+    // Show the original preview immediately after selection.
+    results.style.display = 'block';
+    originalCard.style.display = '';
+    resizedCard.style.display = 'none';
+
     resizeBtn.disabled = false;
 
     updateFormatNote();
+
     showStatus('Image selected successfully. Ready to resize.');
 
-  }).catch(error=>{
+  }catch(error){
     if(currentVersion !== selectionVersion) return;
 
     resetCurrentImage();
     imageInput.value = '';
+
     showStatus(error.message || 'Unable to load this image.');
-  });
+  }
 }
 
 imageInput.addEventListener('change',()=>{
@@ -994,6 +1026,7 @@ aspectInput.addEventListener('change',()=>{
   if(aspectInput.checked){
     updateDimensions('width');
   }
+
   clearOutput();
 });
 
@@ -1001,6 +1034,7 @@ preset.addEventListener('change',()=>{
   if(!preset.value) return;
 
   const values = preset.value.split(',');
+
   widthInput.value = values[0];
   heightInput.value = values[1];
 
@@ -1090,10 +1124,12 @@ resizeBtn.addEventListener('click',async()=>{
   resizeBtn.textContent = 'Processing...';
 
   clearOutput();
+
   showStatus('Resizing your image. Please wait...');
 
   try{
     const canvas = document.createElement('canvas');
+
     canvas.width = width;
     canvas.height = height;
 
@@ -1132,6 +1168,10 @@ resizeBtn.addEventListener('click',async()=>{
       width + ' × ' + height + ' px | ' +
       formatSize(blob.size) + ' | ' +
       getFormatName(actualFormat);
+
+    // Show both original and resized previews.
+    originalCard.style.display = '';
+    resizedCard.style.display = '';
 
     const originalSize = file.size;
     const difference = originalSize - blob.size;
@@ -1192,8 +1232,11 @@ resizeBtn.addEventListener('click',async()=>{
 
 document.getElementById('anotherBtn').addEventListener('click',()=>{
   resetCurrentImage();
+
   imageInput.value = '';
+
   showStatus('Choose another image to resize.');
+
   imageInput.click();
 });
 
