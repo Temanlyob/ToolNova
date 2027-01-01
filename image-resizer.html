@@ -579,7 +579,6 @@ Maintain aspect ratio
 </select>
 
 <label for="quality">Image Quality: <span id="qualityValue">90%</span></label>
-
 <input type="range" id="quality" min="10" max="100" value="90">
 
 <p id="formatNote" aria-live="polite">
@@ -623,7 +622,6 @@ Resize Another Image
 </button>
 
 </div>
-
 </section>
 
 <section class="content">
@@ -733,6 +731,7 @@ const originalDetails = document.getElementById('originalDetails');
 const previewDetails = document.getElementById('previewDetails');
 const stats = document.getElementById('stats');
 const downloadBtn = document.getElementById('downloadBtn');
+const formatNote = document.getElementById('formatNote');
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_DIMENSION = 10000;
@@ -767,16 +766,17 @@ function showStatus(message){
   statusBox.textContent = message;
 }
 
+/* Clears only the generated output.
+   The original image preview must remain available. */
 function clearOutput(){
   revokeURL(outputURL);
   outputURL = null;
 
   previewImage.removeAttribute('src');
-  originalPreview.removeAttribute('src');
-  originalDetails.textContent = '';
   previewDetails.textContent = '';
   stats.textContent = '';
   downloadBtn.removeAttribute('href');
+  downloadBtn.removeAttribute('download');
 
   results.style.display = 'none';
 }
@@ -786,11 +786,20 @@ function resetCurrentImage(){
 
   selectedFile = null;
   originalImage = null;
+  originalWidth = 0;
+  originalHeight = 0;
+
+  // Allow a new image to be processed immediately.
+  isProcessing = false;
 
   revokeURL(originalURL);
   originalURL = null;
 
   clearOutput();
+
+  // Clear the original preview only when changing/resetting images.
+  originalPreview.removeAttribute('src');
+  originalDetails.textContent = '';
 
   resizeBtn.disabled = true;
   resizeBtn.textContent = 'Resize Image';
@@ -806,19 +815,17 @@ function updateFormatNote(){
     ? selectedFile?.type
     : formatInput.value;
 
-  const note = document.getElementById('formatNote');
-
   if(selectedFormat === 'image/jpeg'){
-    note.textContent =
+    formatNote.textContent =
       'JPG uses lossy compression. Transparent areas will be filled with white.';
   }else if(selectedFormat === 'image/png'){
-    note.textContent =
+    formatNote.textContent =
       'PNG supports transparency, but browsers generally ignore the quality slider for PNG.';
   }else if(selectedFormat === 'image/webp'){
-    note.textContent =
+    formatNote.textContent =
       'WebP supports lossy compression and often produces smaller files at similar visual quality.';
   }else{
-    note.textContent =
+    formatNote.textContent =
       'Quality settings apply to JPG and WebP. PNG encoding generally ignores the quality slider.';
   }
 }
@@ -926,9 +933,7 @@ function selectImage(file){
   showStatus('Loading image...');
 
   loadImage(url).then(img=>{
-    if(currentVersion !== selectionVersion){
-      return;
-    }
+    if(currentVersion !== selectionVersion) return;
 
     const w = img.naturalWidth;
     const h = img.naturalHeight;
