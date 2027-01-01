@@ -20,8 +20,52 @@
   })(window,document,'script','dataLayer','GTM-KZGG8P3Z');
   </script>
 
+  <!-- FAQ Schema for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this word counter free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ToolNova's online word counter is free to use."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it count characters with spaces?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It shows character counts both with and without whitespace."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the counter update automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Results update as you type or paste text."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my text uploaded?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Text analysis happens in your browser using JavaScript. This page does not send the text to a server."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -70,7 +114,10 @@
       box-shadow: 0 3px 14px rgba(0,0,0,.04);
     }
 
-    h2 { font-size: 19px; margin-top: 0; }
+    h2 {
+      font-size: 19px;
+      margin-top: 0;
+    }
 
     textarea {
       width: 100%;
@@ -126,9 +173,20 @@
       margin-right: 7px;
     }
 
-    button:hover { background: #4033c7; }
+    button:hover {
+      background: #4033c7;
+    }
 
-    .secondary { background: #666; }
+    button:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #958cff;
+      outline-offset: 3px;
+    }
+
+    .secondary {
+      background: #666;
+    }
 
     .back {
       display: inline-block;
@@ -136,6 +194,27 @@
       color: #5546e8;
       text-decoration: none;
       font-weight: bold;
+    }
+
+    .explore-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .explore-links a {
+      display: block;
+      padding: 10px 12px;
+      background: #f5f5fb;
+      color: #5546e8;
+      text-decoration: none;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .explore-links a:hover {
+      background: #eceaff;
     }
 
     footer {
@@ -152,55 +231,23 @@
     }
 
     @media(max-width:500px) {
-      h1 { font-size: 24px; }
-      .card { padding: 16px; }
-      .stats { gap: 8px; }
-      .stat { padding: 12px 5px; }
+      h1 {
+        font-size: 24px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .stats {
+        gap: 8px;
+      }
+
+      .stat {
+        padding: 12px 5px;
+      }
     }
   </style>
-
-  <!-- FAQ Schema for SEO -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is this word counter free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. ToolNova's online word counter is free to use."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does it count characters with spaces?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. It shows character counts both with and without whitespace."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does the counter update automatically?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Results update as you type or paste text."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is my text uploaded?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Text analysis happens in your browser using JavaScript. This page does not send the text to a server."
-      }
-    }
-  ]
-}
-</script>
-  
 </head>
 
 <body>
@@ -228,12 +275,21 @@
     <section class="card">
       <h2>Enter or Paste Your Text</h2>
 
-      <textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
+      <textarea
+        id="textInput"
+        placeholder="Start typing or paste your text here..."
+      ></textarea>
 
-      <button class="secondary" onclick="clearText()">Clear Text</button>
-      <button onclick="copyText()">Copy Text</button>
+      <button class="secondary" type="button" onclick="clearText()">
+        Clear Text
+      </button>
+
+      <button type="button" onclick="copyText()">
+        Copy Text
+      </button>
 
       <div class="stats">
+
         <div class="stat">
           <strong id="words">0</strong>
           <span>Words</span>
@@ -263,68 +319,93 @@
           <strong id="readingTime">0 min</strong>
           <span>Estimated Reading Time</span>
         </div>
+
       </div>
     </section>
 
     <section class="card">
       <h2>How to Use the Word Counter</h2>
 
-      <p>Type or paste your content into the text box. The word
-      counter automatically calculates the number of words,
-      characters, sentences and paragraphs.</p>
+      <p>
+        Type or paste your content into the text box. The word
+        counter automatically calculates the number of words,
+        characters, sentences and paragraphs.
+      </p>
 
       <h3>What is a word count?</h3>
-      <p>Word count tells you how many words are present in a
-      piece of text. It is useful for essays, articles, assignments,
-      blogs and social media posts.</p>
+
+      <p>
+        Word count tells you how many words are present in a
+        piece of text. It is useful for essays, articles, assignments,
+        blogs and social media posts.
+      </p>
 
       <h3>What is character count?</h3>
-      <p>Character count includes letters, numbers, punctuation
-      and spaces. The separate count without spaces excludes
-      whitespace characters.</p>
+
+      <p>
+        Character count includes letters, numbers, punctuation
+        and spaces. The separate count without spaces excludes
+        whitespace characters.
+      </p>
 
       <h3>What is reading time?</h3>
-      <p>Reading time is an estimate based on an average reading
-      speed of 200 words per minute.</p>
+
+      <p>
+        Reading time is an estimate based on an average reading
+        speed of 200 words per minute.
+      </p>
     </section>
 
+    <!-- Explore More Tools -->
     <section class="card">
+      <h2>Explore More Free Online Tools</h2>
 
-      <section class="card">
-  <h2>Explore More Free Online Tools</h2>
-  <p>Try our other free online calculators and tools.</p>
+      <p>
+        Try our other free online calculators and tools.
+      </p>
 
-  <ul>
-    <li><a href="/percentage-calculator">Percentage Calculator</a></li>
-    <li><a href="/emi-calculator">EMI Calculator</a></li>
-    <li><a href="/age-calculator">Age Calculator</a></li>
-    <li><a href="/gst-calculator">GST Calculator</a></li>
-    <li><a href="/image-compressor">Image Compressor</a></li>
-    <li><a href="/qr-code-generator">QR Code Generator</a></li>
-  </ul>
-      </section>
-      
+      <div class="explore-links">
+        <a href="/percentage-calculator">Percentage Calculator</a>
+        <a href="/emi-calculator">EMI Calculator</a>
+        <a href="/age-calculator">Age Calculator</a>
+        <a href="/gst-calculator">GST Calculator</a>
+        <a href="/image-compressor">Image Compressor</a>
+        <a href="/qr-code-generator">QR Code Generator</a>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="card">
       <h2>Frequently Asked Questions</h2>
 
       <h3>Is this word counter free?</h3>
-      <p>Yes. ToolNova's online word counter is free to use.</p>
+      <p>
+        Yes. ToolNova's online word counter is free to use.
+      </p>
 
       <h3>Does it count characters with spaces?</h3>
-      <p>Yes. It shows character counts both with and without
-      whitespace.</p>
+      <p>
+        Yes. It shows character counts both with and without
+        whitespace.
+      </p>
 
       <h3>Does the counter update automatically?</h3>
-      <p>Yes. Results update as you type or paste text.</p>
+      <p>
+        Yes. Results update as you type or paste text.
+      </p>
 
       <h3>Is my text uploaded?</h3>
-      <p>No. Text analysis happens in your browser using JavaScript.
-      This page does not send the text to a server.</p>
+      <p>
+        No. Text analysis happens in your browser using JavaScript.
+        This page does not send the text to a server.
+      </p>
     </section>
 
   </main>
 
   <footer>
-    <p>© 2026 ToolNova. All rights reserved.</p>
+    <p>© 2027 ToolNova. All rights reserved.</p>
+
     <a href="/privacy">Privacy Policy</a>
     <a href="/terms">Terms</a>
     <a href="/disclaimer">Disclaimer</a>
@@ -345,21 +426,26 @@
       const noSpaces = text.replace(/\s/g, '').length;
 
       const sentenceMatches = text
-  .trim()
-  .match(/[^.!?]+(?:[.!?]+|$)/g) || [];
-      const sentences = sentenceMatches.filter(s => s.trim()).length;
+        .trim()
+        .match(/[^.!?]+(?:[.!?]+|$)/g) || [];
+
+      const sentences = sentenceMatches
+        .filter(s => s.trim()).length;
 
       const paragraphs = text.trim()
         ? text.trim().split(/\n\s*\n/).filter(p => p.trim()).length
         : 0;
 
-      const minutes = words === 0 ? 0 : Math.ceil(words / 200);
+      const minutes = words === 0
+        ? 0
+        : Math.ceil(words / 200);
 
       document.getElementById('words').textContent = words;
       document.getElementById('characters').textContent = characters;
       document.getElementById('noSpaces').textContent = noSpaces;
       document.getElementById('sentences').textContent = sentences;
       document.getElementById('paragraphs').textContent = paragraphs;
+
       document.getElementById('readingTime').textContent =
         minutes + (minutes === 1 ? ' min' : ' mins');
     }
@@ -376,12 +462,25 @@
       }
 
       try {
+        if (!navigator.clipboard ||
+            typeof navigator.clipboard.writeText !== 'function') {
+          throw new Error('Clipboard unavailable');
+        }
+
         await navigator.clipboard.writeText(textInput.value);
+
         alert('Text copied successfully!');
+
       } catch (error) {
         textInput.select();
-        document.execCommand('copy');
-        alert('Text copied!');
+
+        const copied = document.execCommand('copy');
+
+        if (copied) {
+          alert('Text copied!');
+        } else {
+          alert('Copy is unavailable. Please copy the selected text manually.');
+        }
       }
     }
 
