@@ -147,6 +147,49 @@
       .card { padding: 16px; }
     }
   </style>
+
+  <!-- FAQ Schema for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this age calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ToolNova's age calculator is free to use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I calculate my age on a past date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Choose any calculation date on or after your date of birth."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it show the next birthday?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It shows the date of your next birthday and the number of days remaining."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it calculate leap-year birthdays?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. February 29 birthdays are handled using February 28 in non-leap years for this countdown."
+      }
+    }
+  ]
+}
+</script>
+  
 </head>
 
 <body>
@@ -207,6 +250,21 @@
     </section>
 
     <section class="card">
+
+      <section class="card">
+  <h2>Explore More Free Online Tools</h2>
+  <p>Try our other free online calculators and tools.</p>
+
+  <ul>
+    <li><a href="/emi-calculator">EMI Calculator</a></li>
+    <li><a href="/gst-calculator">GST Calculator</a></li>
+    <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+    <li><a href="/image-compressor">Image Compressor</a></li>
+    <li><a href="/qr-code-generator">QR Code Generator</a></li>
+    <li><a href="/word-counter">Word Counter</a></li>
+  </ul>
+      </section>
+      
       <h2>Frequently Asked Questions</h2>
 
       <h3>Is this age calculator free?</h3>
@@ -236,9 +294,26 @@
 
   <script>
     function parseDate(value) {
-      const parts = value.split('-').map(Number);
-      return new Date(parts[0], parts[1] - 1, parts[2]);
-    }
+  const parts = value.split('-').map(Number);
+
+  if (parts.length !== 3 || parts.some(part => !Number.isInteger(part))) {
+    return null;
+  }
+
+  const [year, month, day] = parts;
+
+  const date = new Date(year, month - 1, day);
+
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+
+  return date;
+}
 
     function formatDate(date) {
       return date.toLocaleDateString('en-IN', {
@@ -289,33 +364,55 @@
       }
 
       const birth = parseDate(birthValue);
-      const current = parseDate(currentValue);
+const current = parseDate(currentValue);
 
-      if (birth > current) {
+if (!birth || !current) {
+  result.innerHTML = '<p class="error">Please enter valid calendar dates.</p>';
+  return;
+}
+
+if (birth > current) {
         result.innerHTML = '<p class="error">Date of birth cannot be after the calculation date.</p>';
         return;
       }
 
       let years = current.getFullYear() - birth.getFullYear();
-      let months = current.getMonth() - birth.getMonth();
-      let days = current.getDate() - birth.getDate();
 
-      if (days < 0) {
-        months--;
+function anniversaryDate(year) {
+  let day = birth.getDate();
 
-        const previousMonth = new Date(
-          current.getFullYear(),
-          current.getMonth(),
-          0
-        );
+  if (birth.getMonth() === 1 && day === 29 && !isLeapYear(year)) {
+    day = 28;
+  }
 
-        days += previousMonth.getDate();
-      }
+  return new Date(year, birth.getMonth(), day);
+}
 
-      if (months < 0) {
-        years--;
-        months += 12;
-      }
+if (current < anniversaryDate(current.getFullYear())) {
+  years--;
+}
+
+const anniversary = anniversaryDate(birth.getFullYear() + years);
+
+let months = current.getMonth() - anniversary.getMonth();
+let days = current.getDate() - anniversary.getDate();
+
+if (days < 0) {
+  months--;
+
+  const previousMonth = new Date(
+    current.getFullYear(),
+    current.getMonth(),
+    0
+  );
+
+  days += previousMonth.getDate();
+}
+
+if (months < 0) {
+  years--;
+  months += 12;
+}
 
       const oneDay = 24 * 60 * 60 * 1000;
 
