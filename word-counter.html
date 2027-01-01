@@ -158,6 +158,49 @@
       .stat { padding: 12px 5px; }
     }
   </style>
+
+  <!-- FAQ Schema for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this word counter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ToolNova's online word counter is free to use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it count characters with spaces?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It shows character counts both with and without whitespace."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the counter update automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Results update as you type or paste text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Text analysis happens in your browser using JavaScript. This page does not send the text to a server."
+      }
+    }
+  ]
+}
+</script>
+  
 </head>
 
 <body>
@@ -246,6 +289,21 @@
     </section>
 
     <section class="card">
+
+      <section class="card">
+  <h2>Explore More Free Online Tools</h2>
+  <p>Try our other free online calculators and tools.</p>
+
+  <ul>
+    <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+    <li><a href="/emi-calculator">EMI Calculator</a></li>
+    <li><a href="/age-calculator">Age Calculator</a></li>
+    <li><a href="/gst-calculator">GST Calculator</a></li>
+    <li><a href="/image-compressor">Image Compressor</a></li>
+    <li><a href="/qr-code-generator">QR Code Generator</a></li>
+  </ul>
+      </section>
+      
       <h2>Frequently Asked Questions</h2>
 
       <h3>Is this word counter free?</h3>
@@ -286,7 +344,9 @@
 
       const noSpaces = text.replace(/\s/g, '').length;
 
-      const sentenceMatches = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+      const sentenceMatches = text
+  .trim()
+  .match(/[^.!?]+(?:[.!?]+|$)/g) || [];
       const sentences = sentenceMatches.filter(s => s.trim()).length;
 
       const paragraphs = text.trim()
@@ -301,7 +361,7 @@
       document.getElementById('sentences').textContent = sentences;
       document.getElementById('paragraphs').textContent = paragraphs;
       document.getElementById('readingTime').textContent =
-        minutes + (minutes === 1 ? ' min' : ' min');
+        minutes + (minutes === 1 ? ' min' : ' mins');
     }
 
     function clearText() {
