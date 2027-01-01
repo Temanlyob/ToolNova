@@ -6,8 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Free Image Compressor Online - ToolNova</title>
-
-<meta name="description" content="Compress JPG, PNG and WebP images online with ToolNova. Adjust image quality, compare file sizes and download your compressed image for free.">
+<meta name="description" content="Compress JPG, PNG and WebP images online with ToolNova. Adjust quality, compare file sizes and download smaller images for free.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#635bff">
 
@@ -15,610 +14,948 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free Image Compressor Online - ToolNova">
-<meta property="og:description" content="Compress images online, adjust quality and download smaller image files for free.">
+<meta property="og:description" content="Compress JPG, PNG and WebP images online. Adjust quality and download smaller image files for free.">
 <meta property="og:url" content="https://tools.temanlyob-studio.store/image-compressor.html">
 
-<!-- Google Tag Manager -->
 <script>
 (function(w,d,s,l,i){
 w[l]=w[l]||[];
 w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+f.parentNode.insertBefore(j,f);
 j.async=true;
 j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-KZGG8P3Z');
 </script>
-<!-- End Google Tag Manager -->
 
 <script type="application/ld+json">
 {
- "@context":"https://schema.org",
- "@type":"SoftwareApplication",
- "name":"ToolNova Image Compressor",
- "applicationCategory":"MultimediaApplication",
- "operatingSystem":"Any",
- "url":"https://tools.temanlyob-studio.store/image-compressor.html",
- "description":"A free online tool to compress images and reduce image file size.",
- "offers":{
-   "@type":"Offer",
-   "price":"0",
-   "priceCurrency":"INR"
- }
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"ToolNova Image Compressor",
+  "applicationCategory":"MultimediaApplication",
+  "operatingSystem":"Any",
+  "url":"https://tools.temanlyob-studio.store/image-compressor.html",
+  "description":"A free browser-based tool to compress JPG, PNG and WebP images.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"INR"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"Is this image compressor free?",
+      "acceptedAnswer":{"@type":"Answer","text":"Yes. You can use the ToolNova Image Compressor without paying or creating an account."}
+    },
+    {
+      "@type":"Question",
+      "name":"Which file formats can I use?",
+      "acceptedAnswer":{"@type":"Answer","text":"You can select JPG, PNG and WebP images."}
+    },
+    {
+      "@type":"Question",
+      "name":"Can I control image quality?",
+      "acceptedAnswer":{"@type":"Answer","text":"Yes. The quality slider lets you select a value between 10% and 100%. PNG encoding may not respond to the quality setting in some browsers."}
+    },
+    {
+      "@type":"Question",
+      "name":"Will compression always reduce the file size?",
+      "acceptedAnswer":{"@type":"Answer","text":"No. Some images are already optimized. Changing formats or compression settings may not always produce a smaller file."}
+    },
+    {
+      "@type":"Question",
+      "name":"Are my images uploaded to a server?",
+      "acceptedAnswer":{"@type":"Answer","text":"Image processing takes place locally in your browser. The selected image is not sent to a ToolNova image-processing server."}
+    },
+    {
+      "@type":"Question",
+      "name":"Can I use this tool on my phone?",
+      "acceptedAnswer":{"@type":"Answer","text":"Yes. You can use the tool in a supported mobile browser or desktop browser."}
+    }
+  ]
 }
 </script>
 
 <style>
 *{
-box-sizing:border-box;
-margin:0;
-padding:0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body{
-font-family:Arial,sans-serif;
-background:#f7f8fc;
-color:#20243a;
-line-height:1.6;
+  font-family:Arial,sans-serif;
+  background:#f7f8fc;
+  color:#20243a;
+  line-height:1.6;
 }
 
 header{
-background:white;
-padding:17px 6%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-box-shadow:0 2px 12px #0000000a;
+  background:#fff;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  box-shadow:0 2px 12px #0000000a;
 }
 
 .logo{
-font-size:25px;
-font-weight:800;
-color:#635bff;
+  font-size:25px;
+  font-weight:800;
+  color:#635bff;
 }
 
 .logo span{
-color:#22243a;
+  color:#22243a;
 }
 
 header a{
-color:#635bff;
-text-decoration:none;
-font-weight:bold;
-font-size:14px;
+  color:#635bff;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:14px;
 }
 
 .hero{
-background:linear-gradient(135deg,#635bff,#8d62e8);
-color:white;
-text-align:center;
-padding:50px 18px;
+  background:linear-gradient(135deg,#635bff,#8d62e8);
+  color:white;
+  text-align:center;
+  padding:50px 18px;
 }
 
 .hero h1{
-font-size:clamp(29px,5vw,42px);
-margin-bottom:10px;
+  font-size:clamp(29px,5vw,42px);
+  margin-bottom:10px;
 }
 
 .hero p{
-max-width:650px;
-margin:auto;
-font-size:15px;
+  max-width:650px;
+  margin:auto;
+  font-size:15px;
 }
 
 main{
-max-width:950px;
-margin:35px auto;
-padding:0 16px;
+  max-width:950px;
+  margin:35px auto;
+  padding:0 16px;
 }
 
-.compressor{
-background:white;
-padding:25px;
-border-radius:16px;
-border:1px solid #eee;
-box-shadow:0 5px 25px #00000008;
+.compressor,.content{
+  background:#fff;
+  padding:25px;
+  border-radius:16px;
+  border:1px solid #eee;
+  box-shadow:0 5px 25px #00000008;
 }
 
-.compressor h2{
-font-size:22px;
-margin-bottom:7px;
+.compressor h2,.content h2{
+  font-size:22px;
+  margin-bottom:7px;
 }
 
 .muted{
-color:#777;
-font-size:14px;
-margin-bottom:20px;
+  color:#777;
+  font-size:14px;
+  margin-bottom:20px;
 }
 
 .upload{
-border:2px dashed #c9c5ff;
-background:#fafaff;
-border-radius:13px;
-padding:30px 15px;
-text-align:center;
+  border:2px dashed #c9c5ff;
+  background:#fafaff;
+  border-radius:13px;
+  padding:30px 15px;
+  text-align:center;
+  transition:.2s;
+}
+
+.upload.dragging{
+  border-color:#635bff;
+  background:#f0efff;
+  transform:scale(1.01);
 }
 
 .upload-icon{
-font-size:40px;
-margin-bottom:8px;
+  font-size:40px;
+  margin-bottom:8px;
+}
+
+.upload p{
+  font-size:13px;
+  color:#777;
+  margin-top:5px;
 }
 
 .upload input{
-display:block;
-width:100%;
-max-width:330px;
-margin:15px auto 0;
+  display:block;
+  width:100%;
+  max-width:330px;
+  margin:15px auto 0;
+  font-size:13px;
+}
+
+.upload input:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+.download:focus-visible{
+  outline:3px solid #aaa5ff;
+  outline-offset:3px;
 }
 
 label{
-display:block;
-font-weight:bold;
-font-size:14px;
-margin:18px 0 7px;
+  display:block;
+  font-weight:bold;
+  font-size:14px;
+  margin:18px 0 7px;
 }
 
 input[type="range"]{
-width:100%;
-accent-color:#635bff;
-}
-
-select{
-width:100%;
-padding:12px;
-border:1px solid #ddd;
-border-radius:8px;
-background:white;
-font-size:15px;
+  width:100%;
+  accent-color:#635bff;
+  cursor:pointer;
 }
 
 .quality-row{
-display:flex;
-justify-content:space-between;
-font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:13px;
+  color:#555;
+}
+
+select{
+  width:100%;
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  background:white;
+  font-size:15px;
 }
 
 button{
-background:#635bff;
-color:white;
-border:0;
-padding:13px 20px;
-border-radius:9px;
-cursor:pointer;
-font-weight:bold;
-font-size:14px;
+  background:#635bff;
+  color:white;
+  border:0;
+  padding:13px 20px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:14px;
+  transition:background .2s;
 }
 
 button:hover{
-background:#5048df;
+  background:#5048df;
 }
 
 button:disabled{
-opacity:.5;
-cursor:not-allowed;
+  opacity:.55;
+  cursor:not-allowed;
 }
 
 #compressBtn{
-width:100%;
-margin-top:22px;
+  width:100%;
+  margin-top:22px;
 }
 
 #status{
-margin-top:15px;
-font-size:14px;
-color:#635bff;
-overflow-wrap:anywhere;
+  margin-top:15px;
+  font-size:14px;
+  color:#635bff;
+  overflow-wrap:anywhere;
+}
+
+#formatNote{
+  margin-top:9px;
+  font-size:13px;
+  color:#777;
+  background:#f7f6ff;
+  padding:10px;
+  border-radius:8px;
 }
 
 .results{
-display:none;
-margin-top:25px;
-border-top:1px solid #eee;
-padding-top:22px;
+  display:none;
+  margin-top:25px;
+  border-top:1px solid #eee;
+  padding-top:22px;
 }
 
 .results h3{
-margin-bottom:15px;
+  margin-bottom:15px;
+  font-size:20px;
 }
 
 .preview{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-gap:15px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
 }
 
 .preview-card{
-background:#f8f8fc;
-border:1px solid #eee;
-border-radius:12px;
-padding:12px;
-min-width:0;
+  background:#f8f8fc;
+  border:1px solid #eee;
+  border-radius:12px;
+  padding:12px;
+  min-width:0;
 }
 
 .preview-card img{
-width:100%;
-height:180px;
-object-fit:contain;
-background:white;
-border-radius:8px;
+  width:100%;
+  height:180px;
+  object-fit:contain;
+  background:white;
+  border-radius:8px;
+  margin-top:8px;
 }
 
 .preview-card p{
-font-size:13px;
-margin-top:7px;
-overflow-wrap:anywhere;
+  font-size:13px;
+  margin-top:7px;
+  overflow-wrap:anywhere;
+  color:#555;
 }
 
 .stats{
-margin-top:18px;
-padding:16px;
-background:#f5f4ff;
-border-radius:10px;
-font-size:14px;
+  margin-top:18px;
+  padding:16px;
+  background:#f5f4ff;
+  border-radius:10px;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+
+.stats strong{
+  color:#5148df;
 }
 
 .download{
-display:inline-block;
-margin-top:16px;
-text-decoration:none;
-color:white;
-background:#635bff;
-padding:13px 20px;
-border-radius:9px;
-font-weight:bold;
+  display:inline-block;
+  margin-top:16px;
+  text-decoration:none;
+  text-align:center;
+  color:white;
+  background:#635bff;
+  padding:13px 20px;
+  border-radius:9px;
+  font-weight:bold;
+}
+
+.download:hover{
+  background:#5048df;
+}
+
+.secondary-btn{
+  margin-top:12px;
+  background:#eeeefe;
+  color:#5148df;
+}
+
+.secondary-btn:hover{
+  background:#e1e0ff;
 }
 
 .content{
-background:white;
-padding:24px;
-border-radius:14px;
-border:1px solid #eee;
-margin-top:25px;
+  margin-top:25px;
 }
 
 .content h2{
-font-size:22px;
-margin-bottom:12px;
+  margin-bottom:12px;
 }
 
 .content h3{
-font-size:17px;
-margin:20px 0 7px;
+  font-size:17px;
+  margin:20px 0 7px;
 }
 
 .content p,.content li{
-font-size:14px;
-color:#666;
-line-height:1.8;
+  font-size:14px;
+  color:#666;
+  line-height:1.8;
 }
 
 .content ul{
-padding-left:22px;
+  padding-left:22px;
+}
+
+.explore-links{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:10px;
+  margin-top:15px;
+}
+
+.explore-links a{
+  display:block;
+  padding:12px;
+  background:#f7f6ff;
+  border:1px solid #e9e7ff;
+  border-radius:9px;
+  color:#5148df;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.explore-links a:hover{
+  background:#eeecff;
 }
 
 footer{
-background:#20243a;
-color:#ddd;
-text-align:center;
-padding:30px 15px;
-margin-top:45px;
-font-size:13px;
-line-height:2;
+  background:#20243a;
+  color:#ddd;
+  text-align:center;
+  padding:30px 15px;
+  margin-top:45px;
+  font-size:13px;
+  line-height:2;
 }
 
 footer a{
-color:#ddd;
-margin:0 8px;
+  color:#ddd;
+  margin:0 8px;
 }
 
 @media(max-width:600px){
-.compressor,.content{
-padding:18px;
-}
+  .compressor,.content{
+    padding:18px;
+  }
+
+  .preview{
+    grid-template-columns:1fr;
+  }
+
+  .preview-card img{
+    height:200px;
+  }
+
+  .hero{
+    padding:38px 16px;
+  }
+
+  header{
+    padding:15px 4%;
+  }
+
+  .logo{
+    font-size:22px;
+  }
+
+  header a{
+    font-size:12px;
+  }
+
+  .download{
+    width:100%;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- Google Tag Manager (noscript) -->
 <noscript>
 <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZGG8P3Z"
 height="0" width="0" style="display:none;visibility:hidden"></iframe>
 </noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <header>
-<div class="logo">Tool<span>Nova</span></div>
-<a href="/">← Back to Home</a>
+  <div class="logo">Tool<span>Nova</span></div>
+  <a href="/">← Back to Home</a>
 </header>
 
 <section class="hero">
-<h1>Free Online Image Compressor</h1>
-<p>Reduce image file size with adjustable quality. Compress JPG, PNG and WebP images directly in your browser.</p>
+  <h1>Free Online Image Compressor</h1>
+  <p>Reduce image file size with adjustable quality. Compress JPG, PNG and WebP images directly in your browser.</p>
 </section>
 
 <main>
 
 <section class="compressor">
 
-<h2>Compress Your Image</h2>
-<p class="muted">Choose an image, adjust the quality and download the result.</p>
+  <h2>Compress Your Image</h2>
+  <p class="muted">Choose an image, adjust the quality and download the result.</p>
 
-<div class="upload">
-<div class="upload-icon">🖼️</div>
-<strong>Select an image to compress</strong>
-<p class="muted">Supported formats: JPG, PNG and WebP</p>
-<input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
-</div>
+  <div class="upload" id="dropZone">
+    <div class="upload-icon">🖼️</div>
+    <strong>Select or drop an image here</strong>
+    <p>Supported formats: JPG, PNG and WebP</p>
+    <p>Maximum file size: 20 MB</p>
+    <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+  </div>
 
-<label for="quality">Image Quality</label>
+  <label for="quality">Image Quality</label>
 
-<div class="quality-row">
-<span>Lower file size</span>
-<strong id="qualityValue">75%</strong>
-<span>Higher quality</span>
-</div>
+  <div class="quality-row">
+    <span>Lower file size</span>
+    <strong id="qualityValue">75%</strong>
+    <span>Higher quality</span>
+  </div>
 
-<input type="range" id="quality" min="10" max="100" value="75">
+  <input type="range" id="quality" min="10" max="100" value="75">
 
-<label for="format">Output Format</label>
-<select id="format">
-<option value="original">Keep original format</option>
-<option value="image/jpeg">JPG</option>
-<option value="image/png">PNG</option>
-<option value="image/webp">WebP</option>
-</select>
+  <label for="format">Output Format</label>
 
-<button id="compressBtn" disabled>Compress Image</button>
+  <select id="format">
+    <option value="original">Keep original format</option>
+    <option value="image/jpeg">JPG</option>
+    <option value="image/png">PNG</option>
+    <option value="image/webp">WebP</option>
+  </select>
 
-<div id="status" aria-live="polite"></div>
+  <p id="formatNote" aria-live="polite">
+    Quality settings work with JPG and WebP. PNG compression behavior depends on browser encoding.
+  </p>
 
-<div class="results" id="results">
-<h3>Compression Results</h3>
+  <button id="compressBtn" disabled>Compress Image</button>
 
-<div class="preview">
+  <div id="status" role="status" aria-live="polite"></div>
 
-<div class="preview-card">
-<strong>Original Image</strong>
-<img id="originalPreview" alt="Original image preview">
-<p id="originalInfo"></p>
-</div>
+  <div class="results" id="results">
 
-<div class="preview-card">
-<strong>Compressed Image</strong>
-<img id="compressedPreview" alt="Compressed image preview">
-<p id="compressedInfo"></p>
-</div>
+    <h3>Compression Results</h3>
 
-</div>
+    <div class="preview">
 
-<div class="stats" id="stats"></div>
+      <div class="preview-card">
+        <strong>Original Image</strong>
+        <img id="originalPreview" alt="Preview of original image">
+        <p id="originalInfo"></p>
+      </div>
 
-<a id="downloadBtn" class="download" href="#" download="toolnova-compressed-image">
-Download Compressed Image
-</a>
-</div>
+      <div class="preview-card">
+        <strong>Compressed Image</strong>
+        <img id="compressedPreview" alt="Preview of compressed image">
+        <p id="compressedInfo"></p>
+      </div>
+
+    </div>
+
+    <div class="stats" id="stats" aria-live="polite"></div>
+
+    <a id="downloadBtn" class="download" href="#" download="toolnova-compressed-image.jpg">
+      Download Compressed Image
+    </a>
+
+    <br>
+
+    <button type="button" class="secondary-btn" id="anotherBtn">
+      Compress Another Image
+    </button>
+
+  </div>
 
 </section>
 
 <section class="content">
-<h2>What Is an Image Compressor?</h2>
-<p>An image compressor is an online utility that reduces the file size of an image. Smaller image files can be easier to upload, share, email and store. Image compression can also help reduce the amount of data needed to load images on websites.</p>
 
-<h3>How to Compress an Image</h3>
-<ul>
-<li>Select a JPG, PNG or WebP image from your device.</li>
-<li>Adjust the quality slider according to your requirements.</li>
-<li>Choose an output format or keep the original format.</li>
-<li>Click the Compress Image button.</li>
-<li>Compare the original and compressed image previews.</li>
-<li>Download the compressed image if you are satisfied with the result.</li>
-</ul>
+  <h2>What Is an Image Compressor?</h2>
 
-<h3>Why Reduce Image File Size?</h3>
-<p>Reducing image size can help when uploading images to websites, sharing pictures through email, sending files online or managing device storage. The ideal balance between file size and visual quality depends on how the image will be used.</p>
+  <p>An image compressor is an online utility that reduces the file size of an image. Smaller image files can be easier to upload, share, email and store. Image compression can also help reduce the amount of data needed to load images on websites.</p>
 
-<h3>Which Image Formats Are Supported?</h3>
-<p>ToolNova supports JPG, PNG and WebP image formats. The output format can be selected before compression. Please note that changing formats may affect transparency and image quality.</p>
+  <h3>How to Compress an Image</h3>
+  <ul>
+    <li>Select or drag a JPG, PNG or WebP image into the upload area.</li>
+    <li>Adjust the quality slider according to your requirements.</li>
+    <li>Choose an output format or keep the original format.</li>
+    <li>Click the Compress Image button.</li>
+    <li>Compare the original and compressed image previews.</li>
+    <li>Download the compressed image if you are satisfied with the result.</li>
+  </ul>
 
-<h3>Does Compression Reduce Image Quality?</h3>
-<p>Some compression methods reduce image quality to achieve smaller file sizes. Higher quality settings generally preserve more visual detail but may produce larger files. Results depend on the original image and selected format.</p>
+  <h3>Why Reduce Image File Size?</h3>
+  <p>Reducing image size can help when uploading images to websites, sharing pictures through email, sending files online or managing device storage. The ideal balance between file size and visual quality depends on how the image will be used.</p>
 
-<h3>Is ToolNova Image Compressor Free?</h3>
-<p>Yes. The Image Compressor is free to use and does not require an account. Image processing takes place in your browser. Your selected image is not uploaded to a ToolNova image-processing server.</p>
+  <h3>Which Image Formats Are Supported?</h3>
+  <p>ToolNova supports JPG, PNG and WebP image formats. You can choose the output format before compression. Changing formats may affect transparency and image quality.</p>
+
+  <h3>Does Compression Reduce Image Quality?</h3>
+  <p>Some compression methods reduce image quality to achieve smaller file sizes. Higher quality settings generally preserve more visual detail but may produce larger files. PNG encoding may not respond to the quality slider in some browsers.</p>
+
+  <h3>Is ToolNova Image Compressor Free?</h3>
+  <p>Yes. The Image Compressor is free to use and does not require an account. Image processing takes place in your browser. Your selected image is not uploaded to a ToolNova image-processing server.</p>
+
 </section>
 
 <section class="content">
-<h2>Frequently Asked Questions</h2>
 
-<h3>1. Is this image compressor free?</h3>
-<p>Yes. You can use the ToolNova Image Compressor without paying or creating an account.</p>
+  <h2>Frequently Asked Questions</h2>
 
-<h3>2. Which file formats can I use?</h3>
-<p>You can select JPG, PNG and WebP images.</p>
+  <h3>1. Is this image compressor free?</h3>
+  <p>Yes. You can use the ToolNova Image Compressor without paying or creating an account.</p>
 
-<h3>3. Can I control image quality?</h3>
-<p>Yes. Use the quality slider to select a value between 10% and 100%.</p>
+  <h3>2. Which file formats can I use?</h3>
+  <p>You can select JPG, PNG and WebP images.</p>
 
-<h3>4. Will compression always reduce the file size?</h3>
-<p>No. Some images are already highly optimized. In some cases, changing the format or compression settings may not produce a smaller file.</p>
+  <h3>3. Can I control image quality?</h3>
+  <p>Yes. The quality slider lets you select a value between 10% and 100%. PNG encoding may not respond to the quality setting in some browsers.</p>
 
-<h3>5. Are my images uploaded to a server?</h3>
-<p>The image processing on this page takes place locally in your browser using the Canvas API. The image file is not sent to a ToolNova image-processing server.</p>
+  <h3>4. Will compression always reduce the file size?</h3>
+  <p>No. Some images are already highly optimized. In some cases, changing the format or compression settings may not produce a smaller file.</p>
 
-<h3>6. Can I use this tool on my phone?</h3>
-<p>Yes. You can use the tool in a supported mobile browser or desktop browser.</p>
+  <h3>5. Are my images uploaded to a server?</h3>
+  <p>The image processing on this page takes place locally in your browser using the Canvas API. The image file is not sent to a ToolNova image-processing server.</p>
+
+  <h3>6. Can I use this tool on my phone?</h3>
+  <p>Yes. You can use the tool in a supported mobile browser or desktop browser.</p>
+
+</section>
+
+<section class="content">
+  <h2>Explore More Free Tools</h2>
+  <p>Try more useful online tools from ToolNova.</p>
+
+  <div class="explore-links">
+    <a href="/image-resizer">Image Resizer</a>
+    <a href="/qr-code-generator">QR Code Generator</a>
+    <a href="/word-counter">Word Counter</a>
+    <a href="/percentage-calculator">Percentage Calculator</a>
+    <a href="/emi-calculator">EMI Calculator</a>
+    <a href="/age-calculator">Age Calculator</a>
+  </div>
 </section>
 
 </main>
 
 <footer>
-<strong>ToolNova</strong><br>
-Free tools for everyday tasks.<br>
-© 2026 ToolNova. All rights reserved.<br>
-<a href="/">Home</a>
-<a href="/privacy.html">Privacy Policy</a>
-<a href="/terms.html">Terms</a>
-<a href="/disclaimer.html">Disclaimer</a>
+  <strong>ToolNova</strong><br>
+  Free tools for everyday tasks.<br>
+  © 2027 ToolNova. All rights reserved.<br>
+  <a href="/">Home</a>
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms</a>
+  <a href="/disclaimer.html">Disclaimer</a>
 </footer>
 
 <script>
-const imageInput=document.getElementById('imageInput');
-const quality=document.getElementById('quality');
-const qualityValue=document.getElementById('qualityValue');
-const format=document.getElementById('format');
-const compressBtn=document.getElementById('compressBtn');
-const status=document.getElementById('status');
-const results=document.getElementById('results');
+const imageInput = document.getElementById('imageInput');
+const quality = document.getElementById('quality');
+const qualityValue = document.getElementById('qualityValue');
+const format = document.getElementById('format');
+const formatNote = document.getElementById('formatNote');
+const compressBtn = document.getElementById('compressBtn');
+const statusBox = document.getElementById('status');
+const results = document.getElementById('results');
+const dropZone = document.getElementById('dropZone');
+const anotherBtn = document.getElementById('anotherBtn');
 
-let selectedFile=null;
-let originalURL=null;
-let compressedURL=null;
+const originalPreview = document.getElementById('originalPreview');
+const compressedPreview = document.getElementById('compressedPreview');
+const originalInfo = document.getElementById('originalInfo');
+const compressedInfo = document.getElementById('compressedInfo');
+const stats = document.getElementById('stats');
+const downloadBtn = document.getElementById('downloadBtn');
 
-quality.addEventListener('input',()=>{
-qualityValue.textContent=quality.value+'%';
+const MAX_FILE_SIZE = 20 * 1024 * 1024;
+const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+let selectedFile = null;
+let originalURL = null;
+let compressedURL = null;
+let isProcessing = false;
+let selectionVersion = 0;
+
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + ' bytes';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
+
+function revokeURL(url) {
+  if (url) URL.revokeObjectURL(url);
+}
+
+function clearCompressedResult() {
+  revokeURL(compressedURL);
+  compressedURL = null;
+
+  compressedPreview.removeAttribute('src');
+  compressedInfo.textContent = '';
+  stats.textContent = '';
+  downloadBtn.removeAttribute('href');
+  results.style.display = 'none';
+}
+
+function updateFormatNote() {
+  const chosen = format.value === 'original'
+    ? selectedFile?.type
+    : format.value;
+
+  if (chosen === 'image/png') {
+    formatNote.textContent =
+      'PNG supports transparency, but most browsers ignore the quality slider for PNG encoding.';
+  } else if (chosen === 'image/jpeg') {
+    formatNote.textContent =
+      'JPG uses lossy compression. Transparent areas will be filled with white.';
+  } else if (chosen === 'image/webp') {
+    formatNote.textContent =
+      'WebP supports lossy compression and often produces smaller files at similar visual quality.';
+  } else {
+    formatNote.textContent =
+      'Quality settings work with JPG and WebP. PNG compression behavior depends on browser encoding.';
+  }
+}
+
+function showStatus(message) {
+  statusBox.textContent = message;
+}
+
+function selectFile(file) {
+  selectionVersion++;
+  const currentVersion = selectionVersion;
+
+  if (isProcessing) {
+    isProcessing = false;
+    compressBtn.disabled = false;
+    compressBtn.textContent = 'Compress Image';
+  }
+
+  selectedFile = null;
+  clearCompressedResult();
+  revokeURL(originalURL);
+  originalURL = null;
+
+  imageInput.value = '';
+
+  if (!file) {
+    compressBtn.disabled = true;
+    showStatus('');
+    return;
+  }
+
+  if (!allowedTypes.includes(file.type)) {
+    compressBtn.disabled = true;
+    showStatus('Please select a valid JPG, PNG or WebP image.');
+    return;
+  }
+
+  if (file.size > MAX_FILE_SIZE) {
+    compressBtn.disabled = true;
+    showStatus('This image is larger than 20 MB. Please choose a smaller image.');
+    return;
+  }
+
+  selectedFile = file;
+  originalURL = URL.createObjectURL(file);
+
+  originalPreview.src = originalURL;
+  originalInfo.textContent =
+    'Original size: ' + formatSize(file.size);
+
+  compressBtn.disabled = false;
+  compressBtn.textContent = 'Compress Image';
+
+  updateFormatNote();
+  showStatus('Image selected successfully. Ready to compress.');
+
+  // Keep the latest selection active.
+  if (currentVersion !== selectionVersion) return;
+}
+
+imageInput.addEventListener('change', () => {
+  selectFile(imageInput.files[0]);
 });
 
-imageInput.addEventListener('change',()=>{
-selectedFile=imageInput.files[0];
-results.style.display='none';
-status.textContent='';
-
-if(compressedURL){
-URL.revokeObjectURL(compressedURL);
-compressedURL=null;
-}
-
-if(originalURL){
-URL.revokeObjectURL(originalURL);
-originalURL=null;
-}
-
-if(!selectedFile){
-compressBtn.disabled=true;
-return;
-}
-
-const allowed=['image/jpeg','image/png','image/webp'];
-
-if(!allowed.includes(selectedFile.type)){
-status.textContent='Please select a JPG, PNG or WebP image.';
-selectedFile=null;
-compressBtn.disabled=true;
-return;
-}
-
-if(selectedFile.size>20*1024*1024){
-status.textContent='Please select an image smaller than 20 MB.';
-selectedFile=null;
-compressBtn.disabled=true;
-return;
-}
-
-originalURL=URL.createObjectURL(selectedFile);
-document.getElementById('originalPreview').src=originalURL;
-document.getElementById('originalInfo').textContent=
-'Original size: '+formatSize(selectedFile.size);
-
-compressBtn.disabled=false;
-status.textContent='Image selected successfully.';
+quality.addEventListener('input', () => {
+  qualityValue.textContent = quality.value + '%';
 });
 
-function formatSize(bytes){
-if(bytes<1024)return bytes+' bytes';
-if(bytes<1024*1024)return (bytes/1024).toFixed(2)+' KB';
-return (bytes/(1024*1024)).toFixed(2)+' MB';
+format.addEventListener('change', updateFormatNote);
+
+['dragenter', 'dragover'].forEach(eventName => {
+  dropZone.addEventListener(eventName, event => {
+    event.preventDefault();
+    event.stopPropagation();
+    dropZone.classList.add('dragging');
+  });
+});
+
+['dragleave', 'drop'].forEach(eventName => {
+  dropZone.addEventListener(eventName, event => {
+    event.preventDefault();
+    event.stopPropagation();
+    dropZone.classList.remove('dragging');
+  });
+});
+
+dropZone.addEventListener('drop', event => {
+  const file = event.dataTransfer.files[0];
+  if (file) selectFile(file);
+});
+
+function loadImage(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Unable to read this image.'));
+
+    img.src = url;
+  });
 }
 
-compressBtn.addEventListener('click',()=>{
-if(!selectedFile)return;
+function canvasToBlob(canvas, mimeType, qualityValue) {
+  return new Promise((resolve, reject) => {
+    try {
+      canvas.toBlob(blob => {
+        if (!blob) {
+          reject(new Error('Image encoding failed. Please try another format.'));
+          return;
+        }
 
-compressBtn.disabled=true;
-status.textContent='Compressing image...';
-
-const img=new Image();
-
-img.onload=()=>{
-const canvas=document.createElement('canvas');
-canvas.width=img.naturalWidth;
-canvas.height=img.naturalHeight;
-
-const ctx=canvas.getContext('2d');
-
-if(!ctx){
-status.textContent='Your browser does not support image processing.';
-compressBtn.disabled=false;
-return;
+        resolve(blob);
+      }, mimeType, qualityValue);
+    } catch (error) {
+      reject(error);
+    }
+  });
 }
 
-const outputFormat=format.value==='original'
-?selectedFile.type
-:format.value;
+function getExtension(mimeType) {
+  const extensions = {
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp'
+  };
 
-if(outputFormat==='image/jpeg'){
-ctx.fillStyle='#ffffff';
-ctx.fillRect(0,0,canvas.width,canvas.height);
+  return extensions[mimeType] || 'png';
 }
 
-ctx.drawImage(img,0,0);
+function getMimeLabel(mimeType) {
+  const labels = {
+    'image/jpeg': 'JPG',
+    'image/png': 'PNG',
+    'image/webp': 'WebP'
+  };
 
-const q=Number(quality.value)/100;
-
-canvas.toBlob(blob=>{
-if(!blob){
-status.textContent='Compression failed. Please try another image.';
-compressBtn.disabled=false;
-return;
+  return labels[mimeType] || 'Image';
 }
 
-if(compressedURL){
-URL.revokeObjectURL(compressedURL);
-}
+compressBtn.addEventListener('click', async () => {
+  if (!selectedFile || isProcessing) return;
 
-compressedURL=URL.createObjectURL(blob);
+  const fileToCompress = selectedFile;
+  const currentVersion = selectionVersion;
 
-document.getElementById('compressedPreview').src=compressedURL;
-document.getElementById('compressedInfo').textContent=
-'New size: '+formatSize(blob.size);
+  isProcessing = true;
+  compressBtn.disabled = true;
+  compressBtn.textContent = 'Compressing...';
+  showStatus('Processing your image. Please wait...');
 
-const saved=selectedFile.size-blob.size;
-const percentage=(saved/selectedFile.size)*100;
+  try {
+    const img = await loadImage(originalURL);
 
-document.getElementById('stats').textContent=
-blob.size<selectedFile.size
-?'File size reduced by '+percentage.toFixed(2)+'%. Saved '+formatSize(saved)+'.'
-:blob.size===selectedFile.size
-?'The resulting file has the same size as the original.'
-:'The resulting file is '+formatSize(-saved)+' larger than the original.';
+    if (currentVersion !== selectionVersion) return;
 
-const extension={
-'image/jpeg':'jpg',
-'image/png':'png',
-'image/webp':'webp'
-}[outputFormat];
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
 
-const downloadBtn=document.getElementById('downloadBtn');
-downloadBtn.href=compressedURL;
-downloadBtn.download='toolnova-compressed-image.'+extension;
+    const ctx = canvas.getContext('2d');
 
-results.style.display='block';
-status.textContent='Image processing completed.';
-compressBtn.disabled=false;
+    if (!ctx) {
+      throw new Error('Your browser does not support image processing.');
+    }
 
-},outputFormat,q);
+    const requestedFormat = format.value === 'original'
+      ? fileToCompress.type
+      : format.value;
 
-URL.revokeObjectURL(img.src);
-};
+    if (requestedFormat === 'image/jpeg') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
 
-img.onerror=()=>{
-status.textContent='Unable to read this image. Please try another file.';
-compressBtn.disabled=false;
-URL.revokeObjectURL(img.src);
-};
+    ctx.drawImage(img, 0, 0);
 
-img.src=URL.createObjectURL(selectedFile);
+    const qualityNumber = Number(quality.value) / 100;
+
+    const blob = await canvasToBlob(
+      canvas,
+      requestedFormat,
+      qualityNumber
+    );
+
+    if (currentVersion !== selectionVersion) return;
+
+    const actualFormat = blob.type || 'image/png';
+    const actualExtension = getExtension(actualFormat);
+
+    revokeURL(compressedURL);
+    compressedURL = URL.createObjectURL(blob);
+
+    compressedPreview.src = compressedURL;
+    compressedInfo.textContent =
+      'New size: ' + formatSize(blob.size) +
+      ' | Format: ' + getMimeLabel(actualFormat);
+
+    const difference = fileToCompress.size - blob.size;
+
+    if (difference > 0) {
+      const percentage = (difference / fileToCompress.size) * 100;
+
+      stats.innerHTML =
+        '<strong>Smaller file!</strong><br>' +
+        'Saved: ' + formatSize(difference) + '<br>' +
+        'Size reduced by: ' + percentage.toFixed(2) + '%';
+    } else if (difference === 0) {
+      stats.innerHTML =
+        '<strong>Same file size.</strong><br>' +
+        'The resulting image has the same size as the original.';
+    } else {
+      stats.innerHTML =
+        '<strong>Result is larger.</strong><br>' +
+        'The new file is ' + formatSize(Math.abs(difference)) +
+        ' larger than the original. Try a different format or lower quality.';
+    }
+
+    downloadBtn.href = compressedURL;
+    downloadBtn.download =
+      'toolnova-compressed-image.' + actualExtension;
+
+    if (actualFormat !== requestedFormat) {
+      showStatus(
+        'Processing completed. Your browser used ' +
+        getMimeLabel(actualFormat) +
+        ' as the actual output format.'
+      );
+    } else {
+      showStatus('Image compression completed successfully.');
+    }
+
+    results.style.display = 'block';
+
+  } catch (error) {
+    if (currentVersion === selectionVersion) {
+      showStatus(error.message || 'Something went wrong. Please try again.');
+    }
+  } finally {
+    if (currentVersion === selectionVersion) {
+      isProcessing = false;
+      compressBtn.disabled = !selectedFile;
+      compressBtn.textContent = 'Compress Image';
+    }
+  }
+});
+
+anotherBtn.addEventListener('click', () => {
+  selectFile(null);
+  imageInput.click();
+});
+
+window.addEventListener('beforeunload', () => {
+  revokeURL(originalURL);
+  revokeURL(compressedURL);
 });
 </script>
 
