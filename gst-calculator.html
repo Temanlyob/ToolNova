@@ -14,7 +14,8 @@
   <script>
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;
   j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
   f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-KZGG8P3Z');
@@ -162,7 +163,7 @@
         padding: 16px;
       }
     }
-    </style>
+  </style>
 
   <!-- FAQ Schema for SEO -->
   <script type="application/ld+json">
@@ -310,22 +311,23 @@
       total GST is ₹180, consisting of ₹90 CGST and ₹90 SGST.</p>
     </section>
 
+    <!-- Explore More Tools -->
     <section class="card">
+      <h2>Explore More Free Online Tools</h2>
+      <p>Try our other free online calculators and tools.</p>
 
-      <section class="card">
-  <h2>Explore More Free Online Tools</h2>
-  <p>Try our other free online calculators and tools.</p>
+      <ul>
+        <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+        <li><a href="/emi-calculator">EMI Calculator</a></li>
+        <li><a href="/age-calculator">Age Calculator</a></li>
+        <li><a href="/image-compressor">Image Compressor</a></li>
+        <li><a href="/qr-code-generator">QR Code Generator</a></li>
+        <li><a href="/word-counter">Word Counter</a></li>
+      </ul>
+    </section>
 
-  <ul>
-    <li><a href="/percentage-calculator">Percentage Calculator</a></li>
-    <li><a href="/emi-calculator">EMI Calculator</a></li>
-    <li><a href="/age-calculator">Age Calculator</a></li>
-    <li><a href="/image-compressor">Image Compressor</a></li>
-    <li><a href="/qr-code-generator">QR Code Generator</a></li>
-    <li><a href="/word-counter">Word Counter</a></li>
-  </ul>
-      </section>
-      
+    <!-- Frequently Asked Questions -->
+    <section class="card">
       <h2>Frequently Asked Questions</h2>
 
       <h3>What is GST?</h3>
@@ -366,21 +368,25 @@
     }
 
     function getNumber(id) {
-  const input = document.getElementById(id);
-  const value = input.value.trim();
+      const input = document.getElementById(id);
+      const value = input.value.trim();
 
-  if (value === '') {
-    return NaN;
-  }
+      if (value === '') {
+        return NaN;
+      }
 
-  const number = Number(value);
+      const number = Number(value);
 
-  if (!Number.isFinite(number) || number < 0 || number > 1000000000000) {
-    return NaN;
-  }
+      if (
+        !Number.isFinite(number) ||
+        number < 0 ||
+        number > 1000000000000
+      ) {
+        return NaN;
+      }
 
-  return number;
-}
+      return number;
+    }
 
     function showError(id, message) {
       const box = document.getElementById(id);
@@ -398,7 +404,12 @@
       }
 
       const gst = amount * rate / 100;
-      const total = amount + gst;
+const total = amount + gst;
+
+if (!Number.isFinite(gst) || !Number.isFinite(total)) {
+  showError('addResult', 'Amount is too large to calculate. Please enter a smaller amount.');
+  return;
+}
 
       const box = document.getElementById('addResult');
       box.style.display = 'block';
@@ -420,7 +431,12 @@
       }
 
       const original = total * 100 / (100 + rate);
-      const gst = total - original;
+const gst = total - original;
+
+if (!Number.isFinite(original) || !Number.isFinite(gst)) {
+  showError('removeResult', 'Amount is too large to calculate. Please enter a smaller amount.');
+  return;
+}
 
       const box = document.getElementById('removeResult');
       box.style.display = 'block';
@@ -442,9 +458,19 @@
       }
 
       const totalGST = amount * rate / 100;
-      const cgst = totalGST / 2;
-      const sgst = totalGST / 2;
-      const total = amount + totalGST;
+const cgst = totalGST / 2;
+const sgst = totalGST / 2;
+const total = amount + totalGST;
+
+if (
+  !Number.isFinite(totalGST) ||
+  !Number.isFinite(cgst) ||
+  !Number.isFinite(sgst) ||
+  !Number.isFinite(total)
+) {
+  showError('splitResult', 'Amount is too large to calculate. Please enter a smaller amount.');
+  return;
+}
 
       const box = document.getElementById('splitResult');
       box.style.display = 'block';
