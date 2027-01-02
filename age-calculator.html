@@ -20,8 +20,52 @@
   })(window,document,'script','dataLayer','GTM-KZGG8P3Z');
   </script>
 
+  <!-- FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this age calculator free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ToolNova's age calculator is free to use."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I calculate my age on a past date?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Choose any calculation date on or after your date of birth."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it show the next birthday?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It shows the date of your next birthday and the number of days remaining."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it calculate leap-year birthdays?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. February 29 birthdays are handled using February 28 in non-leap years for this countdown."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -70,7 +114,10 @@
       box-shadow: 0 3px 14px rgba(0,0,0,.04);
     }
 
-    h2 { font-size: 19px; margin-top: 0; }
+    h2 {
+      font-size: 19px;
+      margin-top: 0;
+    }
 
     label {
       display: block;
@@ -99,7 +146,16 @@
       margin-top: 17px;
     }
 
-    button:hover { background: #4033c7; }
+    button:hover {
+      background: #4033c7;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #5546e8;
+      outline-offset: 3px;
+    }
 
     .result {
       background: #f1f0ff;
@@ -107,6 +163,7 @@
       padding: 16px;
       margin-top: 18px;
       display: none;
+      overflow-wrap: anywhere;
     }
 
     .result strong {
@@ -114,7 +171,9 @@
       font-size: 22px;
     }
 
-    .result p { margin: 8px 0; }
+    .result p {
+      margin: 8px 0;
+    }
 
     .error {
       color: #c62828;
@@ -127,6 +186,19 @@
       color: #5546e8;
       text-decoration: none;
       font-weight: bold;
+    }
+
+    .tools-list {
+      padding-left: 20px;
+    }
+
+    .tools-list a {
+      color: #5546e8;
+      text-decoration: none;
+    }
+
+    .tools-list a:hover {
+      text-decoration: underline;
     }
 
     footer {
@@ -143,61 +215,27 @@
     }
 
     @media(max-width:500px) {
-      h1 { font-size: 24px; }
-      .card { padding: 16px; }
+      h1 {
+        font-size: 24px;
+      }
+
+      .card {
+        padding: 16px;
+      }
     }
   </style>
-
-  <!-- FAQ Schema for SEO -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is this age calculator free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. ToolNova's age calculator is free to use."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I calculate my age on a past date?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Choose any calculation date on or after your date of birth."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does it show the next birthday?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. It shows the date of your next birthday and the number of days remaining."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does it calculate leap-year birthdays?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. February 29 birthdays are handled using February 28 in non-leap years for this countdown."
-      }
-    }
-  ]
-}
-</script>
-  
 </head>
 
 <body>
 
   <!-- Google Tag Manager (noscript) -->
   <noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZGG8P3Z"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    <iframe
+      src="https://www.googletagmanager.com/ns.html?id=GTM-KZGG8P3Z"
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden">
+    </iframe>
   </noscript>
 
   <header>
@@ -223,7 +261,9 @@
       <label for="currentDate">Age at the Date of</label>
       <input type="date" id="currentDate">
 
-      <button onclick="calculateAge()">Calculate Age</button>
+      <button type="button" onclick="calculateAge()">
+        Calculate Age
+      </button>
 
       <div class="result" id="result" aria-live="polite"></div>
     </section>
@@ -231,62 +271,76 @@
     <section class="card">
       <h2>How to Calculate Age</h2>
 
-      <p>Enter your date of birth and the date on which you want
-      to calculate your age. The calculator finds your age in
-      completed years, months and days.</p>
+      <p>
+        Enter your date of birth and the date on which you want
+        to calculate your age. The calculator finds your age in
+        completed years, months and days.
+      </p>
 
       <h3>What is exact age?</h3>
-      <p>Exact age represents the time elapsed between your
-      birth date and a selected date, expressed in years,
-      months and days.</p>
+      <p>
+        Exact age represents the time elapsed between your
+        birth date and a selected date, expressed in years,
+        months and days.
+      </p>
 
       <h3>How is the next birthday calculated?</h3>
-      <p>The next birthday is determined using your birth month
-      and day and the selected calculation date.</p>
+      <p>
+        The next birthday is determined using your birth month
+        and day and the selected calculation date.
+      </p>
 
       <h3>What is total days lived?</h3>
-      <p>It is the number of calendar days between your date
-      of birth and the selected calculation date.</p>
+      <p>
+        It is the number of calendar days between your date
+        of birth and the selected calculation date.
+      </p>
     </section>
 
     <section class="card">
+      <h2>Explore More Free Online Tools</h2>
 
-      <section class="card">
-  <h2>Explore More Free Online Tools</h2>
-  <p>Try our other free online calculators and tools.</p>
+      <p>Try our other free online calculators and tools.</p>
 
-  <ul>
-    <li><a href="/emi-calculator">EMI Calculator</a></li>
-    <li><a href="/gst-calculator">GST Calculator</a></li>
-    <li><a href="/percentage-calculator">Percentage Calculator</a></li>
-    <li><a href="/image-compressor">Image Compressor</a></li>
-    <li><a href="/qr-code-generator">QR Code Generator</a></li>
-    <li><a href="/word-counter">Word Counter</a></li>
-  </ul>
-      </section>
-      
+      <ul class="tools-list">
+        <li><a href="/emi-calculator">EMI Calculator</a></li>
+        <li><a href="/gst-calculator">GST Calculator</a></li>
+        <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+        <li><a href="/image-compressor">Image Compressor</a></li>
+        <li><a href="/qr-code-generator">QR Code Generator</a></li>
+        <li><a href="/word-counter">Word Counter</a></li>
+      </ul>
+    </section>
+
+    <section class="card">
       <h2>Frequently Asked Questions</h2>
 
       <h3>Is this age calculator free?</h3>
       <p>Yes. ToolNova's age calculator is free to use.</p>
 
       <h3>Can I calculate my age on a past date?</h3>
-      <p>Yes. Choose any calculation date on or after your
-      date of birth.</p>
+      <p>
+        Yes. Choose any calculation date on or after your
+        date of birth.
+      </p>
 
       <h3>Does it show the next birthday?</h3>
-      <p>Yes. It shows the date of your next birthday and
-      the number of days remaining.</p>
+      <p>
+        Yes. It shows the date of your next birthday and
+        the number of days remaining.
+      </p>
 
       <h3>Does it calculate leap-year birthdays?</h3>
-      <p>Yes. February 29 birthdays are handled using
-      February 28 in non-leap years for this countdown.</p>
+      <p>
+        Yes. February 29 birthdays are handled using
+        February 28 in non-leap years for this countdown.
+      </p>
     </section>
 
   </main>
 
   <footer>
-    <p>© 2026 ToolNova. All rights reserved.</p>
+    <p>© 2027 ToolNova. All rights reserved.</p>
     <a href="/privacy">Privacy Policy</a>
     <a href="/terms">Terms</a>
     <a href="/disclaimer">Disclaimer</a>
@@ -294,26 +348,29 @@
 
   <script>
     function parseDate(value) {
-  const parts = value.split('-').map(Number);
+      const parts = value.split('-').map(Number);
 
-  if (parts.length !== 3 || parts.some(part => !Number.isInteger(part))) {
-    return null;
-  }
+      if (
+        parts.length !== 3 ||
+        parts.some(part => !Number.isInteger(part))
+      ) {
+        return null;
+      }
 
-  const [year, month, day] = parts;
+      const [year, month, day] = parts;
 
-  const date = new Date(year, month - 1, day);
+      const date = new Date(year, month - 1, day);
 
-  if (
-    date.getFullYear() !== year ||
-    date.getMonth() !== month - 1 ||
-    date.getDate() !== day
-  ) {
-    return null;
-  }
+      if (
+        date.getFullYear() !== year ||
+        date.getMonth() !== month - 1 ||
+        date.getDate() !== day
+      ) {
+        return null;
+      }
 
-  return date;
-}
+      return date;
+    }
 
     function formatDate(date) {
       return date.toLocaleDateString('en-IN', {
@@ -328,149 +385,211 @@
         (year % 100 !== 0 || year % 400 === 0);
     }
 
+    function createBirthdayDate(birth, year) {
+      let day = birth.getDate();
+      const month = birth.getMonth();
+
+      if (month === 1 && day === 29 && !isLeapYear(year)) {
+        day = 28;
+      }
+
+      return new Date(year, month, day);
+    }
+
     function nextBirthdayDate(birth, current) {
       let year = current.getFullYear();
 
-      function makeBirthday(y) {
-        const month = birth.getMonth();
-        let day = birth.getDate();
-
-        if (month === 1 && day === 29 && !isLeapYear(y)) {
-          day = 28;
-        }
-
-        return new Date(y, month, day);
-      }
-
-      let next = makeBirthday(year);
+      let next = createBirthdayDate(birth, year);
 
       if (next < current) {
-        next = makeBirthday(year + 1);
+        next = createBirthdayDate(birth, year + 1);
       }
 
       return next;
     }
 
     function calculateAge() {
-      const birthValue = document.getElementById('birthDate').value;
-      const currentValue = document.getElementById('currentDate').value;
-      const result = document.getElementById('result');
+      const birthValue =
+        document.getElementById('birthDate').value;
+
+      const currentValue =
+        document.getElementById('currentDate').value;
+
+      const result =
+        document.getElementById('result');
 
       result.style.display = 'block';
 
       if (!birthValue || !currentValue) {
-        result.innerHTML = '<p class="error">Please select both dates.</p>';
+        result.innerHTML =
+          '<p class="error">Please select both dates.</p>';
         return;
       }
 
       const birth = parseDate(birthValue);
-const current = parseDate(currentValue);
+      const current = parseDate(currentValue);
 
-if (!birth || !current) {
-  result.innerHTML = '<p class="error">Please enter valid calendar dates.</p>';
-  return;
-}
-
-if (birth > current) {
-        result.innerHTML = '<p class="error">Date of birth cannot be after the calculation date.</p>';
+      if (!birth || !current) {
+        result.innerHTML =
+          '<p class="error">Please enter valid calendar dates.</p>';
         return;
       }
 
-      let years = current.getFullYear() - birth.getFullYear();
+      if (birth > current) {
+        result.innerHTML =
+          '<p class="error">Date of birth cannot be after the calculation date.</p>';
+        return;
+      }
 
-function anniversaryDate(year) {
-  let day = birth.getDate();
+      // Calculate completed years, months and days.
+      let years =
+        current.getFullYear() - birth.getFullYear();
 
-  if (birth.getMonth() === 1 && day === 29 && !isLeapYear(year)) {
-    day = 28;
-  }
+      let months =
+        current.getMonth() - birth.getMonth();
 
-  return new Date(year, birth.getMonth(), day);
-}
+      let days =
+        current.getDate() - birth.getDate();
 
-if (current < anniversaryDate(current.getFullYear())) {
-  years--;
-}
+      if (days < 0) {
+        months--;
 
-const anniversary = anniversaryDate(birth.getFullYear() + years);
-
-let months = current.getMonth() - anniversary.getMonth();
-let days = current.getDate() - anniversary.getDate();
-
-if (days < 0) {
-  months--;
-
-  const previousMonth = new Date(
-    current.getFullYear(),
-    current.getMonth(),
-    0
-  );
-
-  days += previousMonth.getDate();
-}
-
-if (months < 0) {
-  years--;
-  months += 12;
-}
-
-      const oneDay = 24 * 60 * 60 * 1000;
-
-      const totalDays = Math.round(
-        (Date.UTC(
+        const previousMonthDays = new Date(
           current.getFullYear(),
           current.getMonth(),
-          current.getDate()
-        ) - Date.UTC(
-          birth.getFullYear(),
+          0
+        ).getDate();
+
+        days += previousMonthDays;
+      }
+
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      // Adjust February 29 birthdays using February 28
+      // in non-leap years.
+      if (
+        birth.getMonth() === 1 &&
+        birth.getDate() === 29 &&
+        !isLeapYear(current.getFullYear())
+      ) {
+        const adjustedBirthday = createBirthdayDate(
+          birth,
+          current.getFullYear()
+        );
+
+        const standardBirthday = new Date(
+          current.getFullYear(),
           birth.getMonth(),
           birth.getDate()
-        )) / oneDay
+        );
+
+        if (
+          current.getMonth() === 1 &&
+          current.getDate() === 28
+        ) {
+          years =
+            current.getFullYear() - birth.getFullYear();
+
+          months = 0;
+          days = 0;
+        }
+      }
+
+      // Calculate total calendar days.
+      const oneDay = 24 * 60 * 60 * 1000;
+
+      const birthUTC = Date.UTC(
+        birth.getFullYear(),
+        birth.getMonth(),
+        birth.getDate()
+      );
+
+      const currentUTC = Date.UTC(
+        current.getFullYear(),
+        current.getMonth(),
+        current.getDate()
+      );
+
+      const totalDays = Math.round(
+        (currentUTC - birthUTC) / oneDay
       );
 
       const totalMonths = years * 12 + months;
 
-      const nextBirthday = nextBirthdayDate(birth, current);
+      // Next birthday.
+      const nextBirthday =
+        nextBirthdayDate(birth, current);
 
-      const daysUntilBirthday = Math.round(
-        (Date.UTC(
-          nextBirthday.getFullYear(),
-          nextBirthday.getMonth(),
-          nextBirthday.getDate()
-        ) - Date.UTC(
-          current.getFullYear(),
-          current.getMonth(),
-          current.getDate()
-        )) / oneDay
+      const nextBirthdayUTC = Date.UTC(
+        nextBirthday.getFullYear(),
+        nextBirthday.getMonth(),
+        nextBirthday.getDate()
       );
 
-      const birthdayWeekday = new Date(
-        birth.getFullYear(),
-        birth.getMonth(),
-        birth.getDate()
-      ).toLocaleDateString('en-IN', { weekday: 'long' });
+      const daysUntilBirthday = Math.round(
+        (nextBirthdayUTC - currentUTC) / oneDay
+      );
+
+      // Day of birth.
+      const birthdayWeekday = birth.toLocaleDateString(
+        'en-IN',
+        { weekday: 'long' }
+      );
 
       result.innerHTML = `
-        <strong>${years} Years, ${months} Months, ${days} Days</strong>
-        <p><b>Total Months:</b> ${totalMonths}</p>
-        <p><b>Total Days Lived:</b> ${totalDays.toLocaleString('en-IN')}</p>
-        <p><b>Day of Birth:</b> ${birthdayWeekday}</p>
+        <strong>
+          ${years} Years, ${months} Months, ${days} Days
+        </strong>
+
+        <p>
+          <b>Total Months:</b>
+          ${totalMonths.toLocaleString('en-IN')}
+        </p>
+
+        <p>
+          <b>Total Days Lived:</b>
+          ${totalDays.toLocaleString('en-IN')}
+        </p>
+
+        <p>
+          <b>Day of Birth:</b>
+          ${birthdayWeekday}
+        </p>
+
         <hr>
-        <p><b>Next Birthday:</b> ${formatDate(nextBirthday)}</p>
-        <p><b>Days Until Next Birthday:</b> ${daysUntilBirthday}</p>
+
+        <p>
+          <b>Next Birthday:</b>
+          ${formatDate(nextBirthday)}
+        </p>
+
+        <p>
+          <b>Days Until Next Birthday:</b>
+          ${daysUntilBirthday}
+        </p>
       `;
     }
 
+    // Set today's date using the user's local calendar.
     const today = new Date();
+
     const localToday = [
       today.getFullYear(),
       String(today.getMonth() + 1).padStart(2, '0'),
       String(today.getDate()).padStart(2, '0')
     ].join('-');
 
-    document.getElementById('currentDate').value = localToday;
-    document.getElementById('birthDate').max = localToday;
-    document.getElementById('currentDate').max = localToday;
+    document.getElementById('currentDate').value =
+      localToday;
+
+    document.getElementById('birthDate').max =
+      localToday;
+
+    document.getElementById('currentDate').max =
+      localToday;
   </script>
 
 </body>
