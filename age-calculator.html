@@ -356,19 +356,18 @@
       return date;
     }
 
+    // Validate and parse an HTML date input value.
     function parseDate(value) {
-      const parts = value.split('-').map(Number);
-
-      if (
-        parts.length !== 3 ||
-        parts.some(part => !Number.isInteger(part))
-      ) {
+      if (typeof value !== 'string' ||
+          !/^\d{4,}-\d{2}-\d{2}$/.test(value)) {
         return null;
       }
 
+      const parts = value.split('-').map(Number);
       const [year, month, day] = parts;
 
       if (
+        !Number.isInteger(year) ||
         year < 1 ||
         month < 1 ||
         month > 12 ||
@@ -409,6 +408,7 @@
     }
 
     // Convert a calendar date to a UTC day number.
+    // This avoids daylight-saving and timezone calculation errors.
     function getDayNumber(date) {
       const utcDate = new Date(0);
       utcDate.setUTCHours(0, 0, 0, 0);
@@ -438,7 +438,7 @@
       return makeLocalDate(year, month, day);
     }
 
-    // Add calendar months without creating invalid dates.
+    // Add calendar months while keeping the date valid.
     function addMonthsClamped(date, monthsToAdd) {
       const totalMonths =
         date.getFullYear() * 12 +
@@ -456,6 +456,7 @@
       return makeLocalDate(year, month, day);
     }
 
+    // Find the next birthday on or after the selected date.
     function nextBirthdayDate(birth, current) {
       const year = current.getFullYear();
 
@@ -466,6 +467,11 @@
       }
 
       return next;
+    }
+
+    // Return the correct singular or plural unit.
+    function pluralize(value, singular, plural) {
+      return value === 1 ? singular : plural;
     }
 
     function calculateAge() {
@@ -495,7 +501,7 @@
         return;
       }
 
-      if (birth > current) {
+      if (getDayNumber(birth) > getDayNumber(current)) {
         result.innerHTML =
           '<p class="error">Date of birth cannot be after the calculation date.</p>';
         return;
@@ -512,14 +518,14 @@
         years--;
       }
 
-      // Most recent completed yearly anniversary.
+      // Find the most recent completed yearly anniversary.
       const anniversary =
         createBirthdayDate(
           birth,
           birth.getFullYear() + years
         );
 
-      // Calculate completed months.
+      // Calculate completed months from the anniversary.
       let months =
         (current.getFullYear() - anniversary.getFullYear()) * 12 +
         current.getMonth() - anniversary.getMonth();
@@ -531,10 +537,10 @@
         months--;
       }
 
+      // Calculate the final remaining days.
       monthAnchor =
         addMonthsClamped(anniversary, months);
 
-      // Calculate remaining calendar days.
       const days =
         getDayNumber(current) - getDayNumber(monthAnchor);
 
@@ -559,9 +565,14 @@
         });
 
       // Correct singular and plural labels.
-      const yearLabel = years === 1 ? 'Year' : 'Years';
-      const monthLabel = months === 1 ? 'Month' : 'Months';
-      const dayLabel = days === 1 ? 'Day' : 'Days';
+      const yearLabel =
+        pluralize(years, 'Year', 'Years');
+
+      const monthLabel =
+        pluralize(months, 'Month', 'Months');
+
+      const dayLabel =
+        pluralize(days, 'Day', 'Days');
 
       result.innerHTML = `
         <strong>
