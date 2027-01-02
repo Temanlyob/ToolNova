@@ -55,7 +55,7 @@
         "name": "Does it calculate leap-year birthdays?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. February 29 birthdays are handled using February 28 in non-leap years for this countdown."
+          "text": "Yes. February 29 birthdays are handled using February 28 in non-leap years."
         }
       }
     ]
@@ -333,7 +333,7 @@
       <h3>Does it calculate leap-year birthdays?</h3>
       <p>
         Yes. February 29 birthdays are handled using
-        February 28 in non-leap years for this countdown.
+        February 28 in non-leap years.
       </p>
     </section>
 
@@ -347,6 +347,15 @@
   </footer>
 
   <script>
+    // Create a local calendar date safely.
+    function makeLocalDate(year, month, day) {
+      const date = new Date(0);
+      date.setHours(0, 0, 0, 0);
+      date.setFullYear(year, month, day);
+      date.setHours(0, 0, 0, 0);
+      return date;
+    }
+
     function parseDate(value) {
       const parts = value.split('-').map(Number);
 
@@ -359,7 +368,17 @@
 
       const [year, month, day] = parts;
 
-      const date = new Date(year, month - 1, day);
+      if (
+        year < 1 ||
+        month < 1 ||
+        month > 12 ||
+        day < 1 ||
+        day > 31
+      ) {
+        return null;
+      }
+
+      const date = makeLocalDate(year, month - 1, day);
 
       if (
         date.getFullYear() !== year ||
@@ -385,19 +404,60 @@
         (year % 100 !== 0 || year % 400 === 0);
     }
 
+    function daysInMonth(year, month) {
+      return makeLocalDate(year, month + 1, 0).getDate();
+    }
+
+    // Convert a calendar date to a UTC day number.
+    function getDayNumber(date) {
+      const utcDate = new Date(0);
+      utcDate.setUTCHours(0, 0, 0, 0);
+
+      utcDate.setUTCFullYear(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate()
+      );
+
+      return Math.floor(utcDate.getTime() / 86400000);
+    }
+
+    // February 29 birthdays use February 28 in non-leap years.
     function createBirthdayDate(birth, year) {
       let day = birth.getDate();
       const month = birth.getMonth();
 
-      if (month === 1 && day === 29 && !isLeapYear(year)) {
+      if (
+        month === 1 &&
+        day === 29 &&
+        !isLeapYear(year)
+      ) {
         day = 28;
       }
 
-      return new Date(year, month, day);
+      return makeLocalDate(year, month, day);
+    }
+
+    // Add calendar months without creating invalid dates.
+    function addMonthsClamped(date, monthsToAdd) {
+      const totalMonths =
+        date.getFullYear() * 12 +
+        date.getMonth() +
+        monthsToAdd;
+
+      const year = Math.floor(totalMonths / 12);
+      const month = totalMonths - year * 12;
+
+      const day = Math.min(
+        date.getDate(),
+        daysInMonth(year, month)
+      );
+
+      return makeLocalDate(year, month, day);
     }
 
     function nextBirthdayDate(birth, current) {
-      let year = current.getFullYear();
+      const year = current.getFullYear();
 
       let next = createBirthdayDate(birth, year);
 
@@ -441,87 +501,62 @@
         return;
       }
 
-      // Calculate completed years, months and days.
+      // Calculate completed years.
       let years =
         current.getFullYear() - birth.getFullYear();
 
-      let months =
-        current.getMonth() - birth.getMonth();
+      const birthdayThisYear =
+        createBirthdayDate(birth, current.getFullYear());
 
-      let days =
-        current.getDate() - birth.getDate();
-
-      if (days < 0) {
-        months--;
-
-        const previousMonthDays = new Date(
-          current.getFullYear(),
-          current.getMonth(),
-          0
-        ).getDate();
-
-        days += previousMonthDays;
-      }
-
-      if (months < 0) {
+      if (birthdayThisYear > current) {
         years--;
-        months += 12;
       }
 
-     
-      // February 29 birthday adjustment.
-      // Use February 28 as the birthday in non-leap years.
-      if (
-        birth.getMonth() === 1 &&
-        birth.getDate() === 29 &&
-        !isLeapYear(current.getFullYear()) &&
-        current.getMonth() === 1 &&
-        current.getDate() >= 28
-      ) {
-        days = current.getDate() - 28;
+      // Most recent completed yearly anniversary.
+      const anniversary =
+        createBirthdayDate(
+          birth,
+          birth.getFullYear() + years
+        );
+
+      // Calculate completed months.
+      let months =
+        (current.getFullYear() - anniversary.getFullYear()) * 12 +
+        current.getMonth() - anniversary.getMonth();
+
+      let monthAnchor =
+        addMonthsClamped(anniversary, months);
+
+      if (monthAnchor > current) {
+        months--;
       }
 
+      monthAnchor =
+        addMonthsClamped(anniversary, months);
 
-      // Calculate total calendar days.
-      const oneDay = 24 * 60 * 60 * 1000;
+      // Calculate remaining calendar days.
+      const days =
+        getDayNumber(current) - getDayNumber(monthAnchor);
 
-      const birthUTC = Date.UTC(
-        birth.getFullYear(),
-        birth.getMonth(),
-        birth.getDate()
-      );
-
-      const currentUTC = Date.UTC(
-        current.getFullYear(),
-        current.getMonth(),
-        current.getDate()
-      );
-
-      const totalDays = Math.round(
-        (currentUTC - birthUTC) / oneDay
-      );
-
+      // Total completed months.
       const totalMonths = years * 12 + months;
 
-      // Next birthday.
+      // Total calendar days lived.
+      const totalDays =
+        getDayNumber(current) - getDayNumber(birth);
+
+      // Next birthday and countdown.
       const nextBirthday =
         nextBirthdayDate(birth, current);
 
-      const nextBirthdayUTC = Date.UTC(
-        nextBirthday.getFullYear(),
-        nextBirthday.getMonth(),
-        nextBirthday.getDate()
-      );
-
-      const daysUntilBirthday = Math.round(
-        (nextBirthdayUTC - currentUTC) / oneDay
-      );
+      const daysUntilBirthday =
+        getDayNumber(nextBirthday) - getDayNumber(current);
 
       // Day of birth.
-      const birthdayWeekday = birth.toLocaleDateString(
-        'en-IN',
-        { weekday: 'long' }
-      );
+      const birthdayWeekday =
+        birth.toLocaleDateString('en-IN', {
+          weekday: 'long'
+        });
 
       result.innerHTML = `
         <strong>
