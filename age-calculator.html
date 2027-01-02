@@ -468,35 +468,19 @@
         months += 12;
       }
 
-      // Adjust February 29 birthdays using February 28
-      // in non-leap years.
+     
+      // February 29 birthday adjustment.
+      // Use February 28 as the birthday in non-leap years.
       if (
         birth.getMonth() === 1 &&
         birth.getDate() === 29 &&
-        !isLeapYear(current.getFullYear())
+        !isLeapYear(current.getFullYear()) &&
+        current.getMonth() === 1 &&
+        current.getDate() >= 28
       ) {
-        const adjustedBirthday = createBirthdayDate(
-          birth,
-          current.getFullYear()
-        );
-
-        const standardBirthday = new Date(
-          current.getFullYear(),
-          birth.getMonth(),
-          birth.getDate()
-        );
-
-        if (
-          current.getMonth() === 1 &&
-          current.getDate() === 28
-        ) {
-          years =
-            current.getFullYear() - birth.getFullYear();
-
-          months = 0;
-          days = 0;
-        }
+        days = current.getDate() - 28;
       }
+
 
       // Calculate total calendar days.
       const oneDay = 24 * 60 * 60 * 1000;
