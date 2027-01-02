@@ -558,9 +558,14 @@
           weekday: 'long'
         });
 
+      // Correct singular and plural labels.
+      const yearLabel = years === 1 ? 'Year' : 'Years';
+      const monthLabel = months === 1 ? 'Month' : 'Months';
+      const dayLabel = days === 1 ? 'Day' : 'Days';
+
       result.innerHTML = `
         <strong>
-          ${years} Years, ${months} Months, ${days} Days
+          ${years} ${yearLabel}, ${months} ${monthLabel}, ${days} ${dayLabel}
         </strong>
 
         <p>
